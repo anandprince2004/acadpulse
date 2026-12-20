@@ -1,23 +1,32 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from database import initialize_database
+from database import DB_PATH, initialize_database
+from routes.students import router as students_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    initialize_database()
+    initialize_database(app.state.db_path)
     yield
 
-app = FastAPI(
-    title="AcadPulse API",
-    description="Student Academic Support and Performance Analysis System",
-    version="1.0.0",
-    lifespan=lifespan
-)
+def create_app(db_path=DB_PATH):
+    app = FastAPI(
+        title="AcadPulse API",
+        description="Student Academic Support and Performance Analysis System",
+        version="1.0.0",
+        lifespan=lifespan
+    )
 
-@app.get("/api/health", tags=["System"])
-def health_check():
-    return {
-        "status": "ok",
-        "application": "AcadPulse",
-        "version": "1.0.0"
-    }
+    app.state.db_path = db_path
+    app.include_router(students_router)
+
+    @app.get("/api/health", tags=["System"])
+    def health_check():
+        return {
+            "status": "ok",
+            "application": "AcadPulse",
+            "version": "1.0.0"
+        }
+
+    return app
+
+app = create_app()
