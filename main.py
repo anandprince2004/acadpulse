@@ -4,6 +4,7 @@ from database import DB_PATH, initialize_database
 from routes.students import router as students_router
 from routes.uploads import router as uploads_router
 from routes.dashboard import router as dashboard_router
+from routes.reports import router as reports_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -22,6 +23,7 @@ def create_app(db_path=DB_PATH):
     app.include_router(students_router)
     app.include_router(uploads_router)
     app.include_router(dashboard_router)
+    app.include_router(reports_router)
 
     @app.get("/api/health", tags=["System"])
     def health_check():
