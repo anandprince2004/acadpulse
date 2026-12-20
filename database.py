@@ -1,6 +1,7 @@
 import sqlite3
 from pathlib import Path
 from contextlib import contextmanager
+from services.classifier import RULES
 
 DB_PATH = Path(__file__).resolve().parent / "data" / "acadpulse.db"
 
@@ -40,6 +41,38 @@ def initialize_database(db_path=DB_PATH):
                 updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             )
         """)
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS classification_rules (
+                indicator TEXT PRIMARY KEY NOT NULL,
+
+                preferred_threshold REAL NOT NULL
+                    CHECK (preferred_threshold BETWEEN 0 AND 100),
+
+                severe_threshold REAL NOT NULL
+                    CHECK (severe_threshold BETWEEN 0 AND 100),
+
+                updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                CHECK (severe_threshold < preferred_threshold)
+            )
+        """)
+
+        connection.executemany("""
+            INSERT OR IGNORE INTO classification_rules (
+                indicator,
+                preferred_threshold,
+                severe_threshold
+            )
+            VALUES (?, ?, ?)
+        """, [
+            (
+                indicator,
+                rule["preferred"],
+                rule["severe"]
+            )
+            for indicator, rule in RULES.items()
+        ])
 
 def insert_students(students, db_path=DB_PATH):
     with get_connection(db_path) as connection:
@@ -105,3 +138,37 @@ def delete_student(student_id, db_path=DB_PATH):
         """, (student_id,))
 
         return cursor.rowcount > 0
+
+def get_classification_rules(db_path=DB_PATH):
+    with get_connection(db_path) as connection:
+        rows = connection.execute("""
+            SELECT indicator,
+                   preferred_threshold,
+                   severe_threshold
+            FROM classification_rules
+        """).fetchall()
+
+        return {
+            row["indicator"]: {
+                "preferred_threshold": row["preferred_threshold"],
+                "severe_threshold": row["severe_threshold"]
+            }
+            for row in rows
+        }
+
+def update_classification_rules(rules, db_path=DB_PATH):
+    with get_connection(db_path) as connection:
+        connection.executemany("""
+            UPDATE classification_rules
+            SET preferred_threshold = ?,
+                severe_threshold = ?,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE indicator = ?
+        """, [
+            (
+                thresholds["preferred_threshold"],
+                thresholds["severe_threshold"],
+                indicator
+            )
+            for indicator, thresholds in rules.items()
+        ])
