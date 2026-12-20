@@ -1,6 +1,7 @@
 import re
 from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import model_validator
 
 Percentage = Annotated[
     float,
@@ -32,3 +33,25 @@ class StudentCreate(StudentUpdate):
     @classmethod
     def validate_student_id(cls, value: str) -> str:
         return normalize_student_id(value)
+
+class RuleThresholds(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    preferred_threshold: Percentage
+    severe_threshold: Percentage
+
+    @model_validator(mode="after")
+    def validate_thresholds(self):
+        if self.severe_threshold >= self.preferred_threshold:
+            raise ValueError(
+                "Severe threshold must be lower than the preferred threshold."
+            )
+
+        return self
+
+class ClassificationRules(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    attendance: RuleThresholds
+    examination: RuleThresholds
+    assignment: RuleThresholds

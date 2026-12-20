@@ -1,7 +1,7 @@
 from math import fsum
 from services.classifier import classify_student
 
-def generate_dashboard(students):
+def generate_dashboard(students, thresholds=None):
     total_students = len(students)
 
     priority_counts = {
@@ -17,7 +17,7 @@ def generate_dashboard(students):
     }
 
     for student in students:
-        analysis = classify_student(student)
+        analysis = classify_student(student, thresholds)
 
         priority = analysis["support_priority"]
         priority_counts[priority] += 1

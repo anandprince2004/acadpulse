@@ -17,11 +17,11 @@ REPORT_COLUMNS = [
     "recommendations"
 ]
 
-def generate_csv_report(students):
+def generate_csv_report(students, thresholds=None):
     records = []
 
     for student in students:
-        analysis = classify_student(student)
+        analysis = classify_student(student, thresholds)
 
         records.append({
             "student_id": student["student_id"],

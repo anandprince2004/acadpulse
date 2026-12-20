@@ -30,7 +30,7 @@ def calculate_indicator_score(value, preferred, severe):
     else:
         return 2
 
-def classify_student(student):
+def classify_student(student, thresholds=None):
     validated = StudentUpdate(
         attendance_percentage=student.get("attendance_percentage"),
         examination_marks=student.get("examination_marks"),
@@ -44,8 +44,13 @@ def classify_student(student):
         value = validated[rule["field"]]
         display_value = str(value).removesuffix(".0")
 
-        preferred = rule["preferred"]
-        severe = rule["severe"]
+        if thresholds is None:
+            preferred = rule["preferred"]
+            severe = rule["severe"]
+        else:
+            preferred = thresholds[indicator]["preferred_threshold"]
+            severe = thresholds[indicator]["severe_threshold"]
+        
         label = rule["label"]
 
         score = calculate_indicator_score(
