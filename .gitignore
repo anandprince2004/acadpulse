@@ -2,6 +2,7 @@
 .vscode/
 .venv/
 demonstration/
+data\acadpulse.db
 
 # Python internal folders and files
 __pycache__/
