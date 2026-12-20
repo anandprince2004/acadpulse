@@ -1,7 +1,7 @@
 import re
-from typing import Annotated
+from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from pydantic import model_validator
+from pydantic import model_validator, StringConstraints
 
 Percentage = Annotated[
     float,
@@ -55,3 +55,37 @@ class ClassificationRules(BaseModel):
     attendance: RuleThresholds
     examination: RuleThresholds
     assignment: RuleThresholds
+
+SupportAction = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True,
+        min_length=1,
+        max_length=500
+    )
+]
+
+MentoringNotes = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True,
+        max_length=2000
+    )
+]
+
+MentoringStatus = Literal[
+    "Planned",
+    "In Progress",
+    "Completed"
+]
+
+class MentoringUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    support_action: SupportAction
+    notes: MentoringNotes
+    status: MentoringStatus
+
+class MentoringCreate(MentoringUpdate):
+    notes: MentoringNotes = ""
+    status: MentoringStatus = "Planned"
