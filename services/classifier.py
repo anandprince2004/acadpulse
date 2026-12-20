@@ -1,4 +1,5 @@
 from schemas import StudentUpdate
+from services.recommendations import generate_recommendations
 
 RULES = {
     "attendance": {
@@ -103,5 +104,6 @@ def classify_student(student):
         "concern_count": concern_count,
         "support_priority": support_priority,
         "reasons": reasons,
-        "classification_reason": classification_reason
+        "classification_reason": classification_reason,
+        "recommendations": generate_recommendations(indicator_scores)
     }
