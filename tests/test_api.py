@@ -283,3 +283,71 @@ def test_dashboard_after_student_update(client):
     response = client.get("/api/dashboard")
 
     assert response.json()["total_students"] == 0
+
+def test_student_data_persistence(tmp_path):
+    db_path = tmp_path / "persistent.db"
+
+    with TestClient(create_app(db_path)) as first_client:
+        response = first_client.post(
+            "/api/students",
+            json=SAMPLE_STUDENT
+        )
+
+        assert response.status_code == 201
+
+    with TestClient(create_app(db_path)) as second_client:
+        response = second_client.get("/api/students/STU001")
+
+        assert response.status_code == 200
+        assert response.json()["student_id"] == "STU001"
+        assert response.json()["support_priority"] == "High"
+
+def test_large_dataset_dashboard(client):
+    content = CSV_HEADER + "".join(
+        f"STU{i:04d},90,85,95\n"
+        for i in range(1, 1001)
+    )
+
+    response = upload_csv(client, content)
+
+    assert response.status_code == 201
+    assert response.json()["imported_count"] == 1000
+
+    response = client.get("/api/dashboard")
+
+    assert response.status_code == 200
+    assert response.json()["total_students"] == 1000
+
+    assert response.json()["priority_counts"] == {
+        "Low": 1000,
+        "Moderate": 0,
+        "High": 0
+    }
+
+    response = client.get("/api/students")
+
+    assert response.status_code == 200
+    assert response.json()["total"] == 1000
+    assert len(response.json()["students"]) == 1000
+
+def test_student_api_response_contract(client):
+    response = client.post(
+        "/api/students",
+        json=SAMPLE_STUDENT
+    )
+
+    assert response.status_code == 201
+
+    assert set(response.json().keys()) == {
+        "student_id",
+        "attendance_percentage",
+        "examination_marks",
+        "assignment_completion",
+        "indicator_scores",
+        "support_score",
+        "concern_count",
+        "support_priority",
+        "reasons",
+        "classification_reason",
+        "recommendations"
+    }
