@@ -18,6 +18,11 @@ The frontend should use relative API paths.
 | GET | /api/students/{student_id} | Individual student analysis | 200 |
 | PUT | /api/students/{student_id} | Update academic indicators | 200 |
 | DELETE | /api/students/{student_id} | Delete a student | 204 |
+| GET | /api/students/{student_id}/mentoring | Retrieve mentoring records | 200 |
+| POST | /api/students/{student_id}/mentoring | Create mentoring record | 201 |
+| GET | /api/students/{student_id}/mentoring/{mentoring_id} | Retrieve individual mentoring record | 200 |
+| PUT | /api/students/{student_id}/mentoring/{mentoring_id} | Update mentoring record | 200 |
+| DELETE | /api/students/{student_id}/mentoring/{mentoring_id} | Delete mentoring record | 204 |
 | POST | /api/students/upload | Import CSV records | 201 |
 | GET | /api/dashboard | Dashboard analytics | 200 |
 | GET | /api/reports/csv | Download academic report | 200 |
@@ -225,13 +230,83 @@ request and returns the standard analyzed student response.
 
 This endpoint does not create or modify student records.
 
+## Mentoring Records Management
+
+Faculty can create and maintain mentoring records associated
+with existing student identifiers.
+
+### Create and Update Request
+
+Content-Type: application/json
+
+```json
+{
+  "support_action": "Arrange remedial instruction.",
+  "notes": "Prepare a revision plan.",
+  "status": "Planned"
+}
+```
+
+### Validation Rules
+
+- support_action: Required, 1–500 characters.
+- notes: Maximum 2000 characters.
+- status: Planned, In Progress or Completed.
+- During creation, notes default to an empty string and
+  status defaults to Planned.
+- During updates, all three fields are required.
+
+### Individual Mentoring Record Response
+
+```json
+{
+  "mentoring_id": 1,
+  "student_id": "STU001",
+  "support_action": "Arrange remedial instruction.",
+  "notes": "Prepare a revision plan.",
+  "status": "Planned",
+  "created_at": "2026-12-20 17:30:00",
+  "updated_at": "2026-12-20 17:30:00"
+}
+```
+
+Timestamps are generated automatically in UTC.
+
+### Mentoring List Response
+
+The list endpoint returns:
+
+- total: Number of mentoring records for the student.
+- records: Array of mentoring records, newest ID first.
+
+An empty list returns:
+
+```json
+{
+  "total": 0,
+  "records": []
+}
+```
+
+### Behaviour
+
+- One student can have multiple mentoring records.
+- Records are persisted in SQLite.
+- Mentoring records do not modify academic indicators
+  or classification results.
+- Recommendations do not automatically create mentoring records.
+- Deleting a student also deletes their associated mentoring records.
+- A mentoring record cannot be accessed through another student ID.
+- Mentoring notes must contain synthetic or anonymized information only.
+- Mentoring records are not included in the existing academic CSV report.
+
 ## Error Handling
 
 | Status | Meaning |
 |---|---|
 | 400 | Malformed CSV or invalid headers |
-| 404 | Student not found |
-| 409 | Duplicate student identifier or import conflict |
+| 404 | Student or mentoring record not found |
+| 409 | Duplicate student identifier or database conflict |
 | 413 | File size exceeds permitted limit |
 | 422 | Invalid request data or CSV validation failure |
 | 500 | Unexpected server error |

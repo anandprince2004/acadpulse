@@ -13,6 +13,7 @@ Completed contributions:
 - Explainable rule-based classification engine.
 - Academic support recommendation engine.
 - Student management REST APIs.
+- Mentoring records database management and REST APIs.
 - CSV validation and bulk data import.
 - Dashboard analytics API.
 - CSV report generation.
@@ -31,6 +32,7 @@ Assigned responsibilities:
 - Responsive frontend development.
 - Dashboard interface and visualizations.
 - Student records management interface.
+- Student mentoring records interface.
 - CSV import interface.
 - Individual student analysis interface.
 - Reports interface.

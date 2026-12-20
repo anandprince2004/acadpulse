@@ -29,6 +29,7 @@ explanations and academic support recommendations.
 - Student record management
 - Explainable rule-based classification
 - Academic support recommendations
+- Student mentoring records management
 - Dashboard analytics
 - Downloadable CSV reports
 - Configurable classification thresholds
@@ -117,7 +118,7 @@ Execute:
 python -m pytest -v
 ```
 
-The backend test suite contains 85 automated tests covering
+The backend test suite contains 98 automated tests covering
 database operations, validation, classification,
 recommendations and API functionality.
 
