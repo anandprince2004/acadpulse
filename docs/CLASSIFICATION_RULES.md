@@ -1,0 +1,89 @@
+# AcadPulse Classification Rules
+
+## Overview
+
+AcadPulse is an explainable rule-based academic decision-support
+system. It identifies academic indicators that may warrant
+additional faculty review.
+
+It does not make automatic academic decisions.
+
+## Default Thresholds
+
+| Indicator | Preferred Threshold | Severe Threshold |
+|---|---:|---:|
+| Attendance | 75% | 60% |
+| Examination marks | 60% | 40% |
+| Assignment completion | 80% | 50% |
+
+## Indicator Scoring
+
+- Score 0: Value is at or above the preferred threshold.
+- Score 1: Value is below the preferred threshold but at or
+  above the severe threshold.
+- Score 2: Value is below the severe threshold.
+
+## Overall Support Score
+
+Total Score = Attendance Score + Examination Score
+              + Assignment Score
+
+Possible total score: 0–6.
+
+Concern Count is the number of indicators with a score
+greater than zero.
+
+## Classification Logic
+
+| Condition | Support Priority |
+|---|---|
+| Total score equals 0 | Low |
+| Total score is 1–2 and concern count is 1 | Moderate |
+| Total score is at least 3 or concern count is at least 2 | High |
+
+The multiple-indicator safeguard ensures that students
+with concerns across two academic indicators are assigned
+High Support Priority even when their total score is 2.
+
+A single severe concern results in Moderate Support Priority
+and must remain visible in the individual explanation.
+
+## Example Classifications
+
+| Attendance | Marks | Assignments | Score | Priority |
+|---:|---:|---:|---:|---|
+| 95 | 85 | 95 | 0 | Low |
+| 59 | 85 | 95 | 2 | Moderate |
+| 70 | 55 | 85 | 2 | High |
+| 54 | 35 | 40 | 6 | High |
+
+## Explainability
+
+Every analyzed record contains:
+
+- Individual indicator scores.
+- Total support score.
+- Indicator concern count.
+- Support priority.
+- Indicator-wise explanations.
+- Overall classification reason.
+- Suggested academic support actions.
+
+## Configurability
+
+Faculty can modify classification thresholds without
+changing the source code.
+
+Thresholds are persisted in SQLite. Classification
+results are generated dynamically using current rules.
+
+## Limitations
+
+- Default thresholds are prototype assumptions, not
+  academically validated or official institutional criteria.
+- The system does not establish the causes of academic difficulties.
+- What-if analysis illustrates rule-based scenarios and
+  does not predict future academic performance.
+- Recommendations are supportive suggestions, not automatic
+  intervention decisions.
+- Final academic decisions remain with faculty.

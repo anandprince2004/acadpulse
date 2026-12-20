@@ -1,0 +1,250 @@
+# AcadPulse API Contract
+
+Version: 1.0.0
+
+Base URL: http://127.0.0.1:8000
+
+Interactive API documentation: /docs
+
+The frontend should use relative API paths.
+
+## Available Endpoints
+
+| Method | Endpoint | Purpose | Success Status |
+|---|---|---|---|
+| GET | /api/health | Backend health check | 200 |
+| GET | /api/students | Retrieve analyzed student records | 200 |
+| POST | /api/students | Create a student record | 201 |
+| GET | /api/students/{student_id} | Individual student analysis | 200 |
+| PUT | /api/students/{student_id} | Update academic indicators | 200 |
+| DELETE | /api/students/{student_id} | Delete a student | 204 |
+| POST | /api/students/upload | Import CSV records | 201 |
+| GET | /api/dashboard | Dashboard analytics | 200 |
+| GET | /api/reports/csv | Download academic report | 200 |
+| GET | /api/rules | Retrieve classification thresholds | 200 |
+| PUT | /api/rules | Update classification thresholds | 200 |
+| POST | /api/analyze | Non-persistent what-if analysis | 200 |
+
+## Student Creation and What-if Analysis
+
+Content-Type: application/json
+
+```json
+{
+  "student_id": "STU003",
+  "attendance_percentage": 54,
+  "examination_marks": 35,
+  "assignment_completion": 40
+}
+```
+
+All fields are mandatory. Academic indicators must be finite
+JSON numbers between 0 and 100.
+
+Student IDs are trimmed, converted to uppercase, and must
+contain 1–30 letters, digits, hyphens or underscores.
+
+## Standard Analyzed Student Response
+
+Example using the default classification thresholds:
+
+```json
+{
+  "student_id": "STU003",
+  "attendance_percentage": 54,
+  "examination_marks": 35,
+  "assignment_completion": 40,
+  "indicator_scores": {
+    "attendance": 2,
+    "examination": 2,
+    "assignment": 2
+  },
+  "support_score": 6,
+  "concern_count": 3,
+  "support_priority": "High",
+  "reasons": [
+    "Attendance of 54% is below the severe-concern threshold of 60.0%.",
+    "Examination marks of 35% is below the severe-concern threshold of 40.0%.",
+    "Assignment completion of 40% is below the severe-concern threshold of 50.0%."
+  ],
+  "classification_reason": "3 academic indicators raise concerns, resulting in high support priority.",
+  "recommendations": [
+    "Prioritize a supportive meeting to understand attendance difficulties.",
+    "Consider individualized mentoring or remedial instruction.",
+    "Discuss assignment barriers and consider an achievable completion plan."
+  ]
+}
+```
+
+Reason and recommendation strings are generated dynamically.
+The frontend must display them rather than calculate its own.
+
+## Student List
+
+GET /api/students returns an object containing:
+
+- total: Number of students.
+- students: Array of standard analyzed student responses.
+
+## Student Update
+
+PUT /api/students/{student_id}
+
+```json
+{
+  "attendance_percentage": 95,
+  "examination_marks": 88,
+  "assignment_completion": 100
+}
+```
+
+Student IDs cannot be modified.
+
+## CSV Import
+
+POST /api/students/upload
+
+Content-Type: multipart/form-data
+
+File field: file
+
+Required CSV columns:
+
+student_id,attendance_percentage,examination_marks,assignment_completion
+
+Column order may vary.
+
+Maximum file size: 2 MiB.
+Maximum records per upload: 1000.
+
+Successful response:
+
+```json
+{
+  "message": "Student records imported successfully.",
+  "imported_count": 10
+}
+```
+
+The import is atomic. Invalid rows or duplicate identifiers
+prevent the entire file from being imported.
+
+CSV validation error example:
+
+```json
+{
+  "detail": {
+    "message": "CSV validation failed.",
+    "errors": [
+      {
+        "row": 3,
+        "field": "attendance_percentage",
+        "message": "Input should be less than or equal to 100"
+      }
+    ]
+  }
+}
+```
+
+## Dashboard Response
+
+GET /api/dashboard
+
+Expected output for the ten-record sample dataset
+using the default classification rules:
+
+```json
+{
+  "total_students": 10,
+  "priority_counts": {
+    "Low": 3,
+    "Moderate": 4,
+    "High": 3
+  },
+  "averages": {
+    "attendance_percentage": 74.399,
+    "examination_marks": 63.5,
+    "assignment_completion": 79.2
+  },
+  "indicator_concerns": {
+    "attendance": 5,
+    "examination": 4,
+    "assignment": 3
+  }
+}
+```
+
+Empty datasets return zero counts and null averages.
+
+## Configurable Classification Rules
+
+GET /api/rules and PUT /api/rules use the following
+structure:
+
+```json
+{
+  "attendance": {
+    "preferred_threshold": 75,
+    "severe_threshold": 60
+  },
+  "examination": {
+    "preferred_threshold": 60,
+    "severe_threshold": 40
+  },
+  "assignment": {
+    "preferred_threshold": 80,
+    "severe_threshold": 50
+  }
+}
+```
+
+PUT requires all three indicator configurations.
+
+Thresholds must be between 0 and 100, and each severe
+threshold must be lower than its preferred threshold.
+
+Updated rules affect subsequent student analyses,
+dashboard statistics, reports and what-if analysis.
+
+## Report Download
+
+GET /api/reports/csv
+
+Content-Type: text/csv
+
+Filename: acadpulse_student_report.csv
+
+The report contains 13 columns, including academic
+indicators, individual scores, overall priority,
+classification reasons and recommendations.
+
+## What-if Analysis
+
+POST /api/analyze accepts the standard student creation
+request and returns the standard analyzed student response.
+
+This endpoint does not create or modify student records.
+
+## Error Handling
+
+| Status | Meaning |
+|---|---|
+| 400 | Malformed CSV or invalid headers |
+| 404 | Student not found |
+| 409 | Duplicate student identifier or import conflict |
+| 413 | File size exceeds permitted limit |
+| 422 | Invalid request data or CSV validation failure |
+| 500 | Unexpected server error |
+
+Errors are returned under the detail property, which may
+contain a string, validation error array or structured
+CSV error object.
+
+## Integration Guidelines
+
+- Treat the backend as the source of truth.
+- Do not duplicate classification logic in JavaScript.
+- Refresh affected views after data or rule changes.
+- Display textual support-priority labels with colors.
+- Handle loading, empty, success and error states.
+- Use synthetic or anonymized student records only.
