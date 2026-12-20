@@ -10,6 +10,7 @@ def get_connection(db_path=DB_PATH):
     connection.row_factory = sqlite3.Row
 
     try:
+        connection.execute("PRAGMA foreign_keys = ON")
         yield connection
         connection.commit()
     except Exception:

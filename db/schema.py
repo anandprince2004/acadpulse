@@ -41,6 +41,39 @@ def initialize_database(db_path=DB_PATH):
             )
         """)
 
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS mentoring_records (
+                mentoring_id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                student_id TEXT NOT NULL,
+
+                support_action TEXT NOT NULL
+                    CHECK (length(trim(support_action)) > 0),
+
+                notes TEXT NOT NULL DEFAULT '',
+
+                status TEXT NOT NULL DEFAULT 'Planned'
+                    CHECK (status IN (
+                        'Planned',
+                        'In Progress',
+                        'Completed'
+                    )),
+
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (student_id)
+                    REFERENCES students(student_id)
+                    ON DELETE CASCADE
+            )
+        """)
+
+        connection.execute("""
+            CREATE INDEX IF NOT EXISTS idx_mentoring_student_id
+            ON mentoring_records(student_id)
+        """)
+
         connection.executemany("""
             INSERT OR IGNORE INTO classification_rules (
                 indicator,
