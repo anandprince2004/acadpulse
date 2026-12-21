@@ -1,26 +1,173 @@
 {% extends "base.html" %}
 {% block content %}
 
-<div class="page-heading">
+<div class="page-heading d-flex flex-wrap justify-content-between
+            align-items-center gap-3">
 
-    <h1>Academic Overview</h1>
+    <div>
+        <h1>Academic Overview</h1>
+        <p>Student performance and academic support priorities.</p>
+    </div>
 
-    <p>Student performance and academic support priorities.</p>
+    <button id="refresh-dashboard"
+            class="btn btn-outline-secondary"
+            type="button">
+        <i class="bi bi-arrow-clockwise"></i> Refresh
+    </button>
+
+</div>
+
+<div id="dashboard-loading" class="text-center py-5" role="status">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-3">Loading academic data...</p>
+</div>
+
+<div id="dashboard-error"
+     class="alert alert-danger d-none"
+     role="alert">
+</div>
+
+<div id="dashboard-content" class="d-none">
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="app-card stat-card stat-total">
+
+                <i class="bi bi-people stat-icon"></i>
+
+                <p class="stat-label">Total Students</p>
+
+                <h2 id="total-students" class="stat-value">0</h2>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="app-card stat-card stat-low">
+
+                <i class="bi bi-check-circle stat-icon"></i>
+
+                <p class="stat-label">Low Support Priority</p>
+
+                <h2 id="low-priority" class="stat-value">0</h2>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="app-card stat-card stat-moderate">
+
+                <i class="bi bi-exclamation-circle stat-icon"></i>
+
+                <p class="stat-label">Moderate Support Priority</p>
+
+                <h2 id="moderate-priority" class="stat-value">0</h2>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="app-card stat-card stat-high">
+
+                <i class="bi bi-exclamation-triangle stat-icon"></i>
+
+                <p class="stat-label">High Support Priority</p>
+
+                <h2 id="high-priority" class="stat-value">0</h2>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div id="dashboard-empty"
+         class="app-card text-center py-5 d-none">
+
+        <i class="bi bi-inbox fs-1 text-secondary"></i>
+
+        <h4 class="mt-3">No Student Records</h4>
+
+        <p class="text-secondary mb-0">
+            Import or add student records to view academic analytics.
+        </p>
+
+    </div>
+
+    <div id="dashboard-charts" class="d-none">
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-12 col-xl-5">
+                <div class="app-card h-100">
+
+                    <h5 class="chart-title">
+                        Support Priority Distribution
+                    </h5>
+
+                    <div class="chart-container">
+                        <canvas id="priority-chart"
+                                role="img"
+                                aria-label="Support priority distribution">
+                        </canvas>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-7">
+                <div class="app-card h-100">
+
+                    <h5 class="chart-title">
+                        Average Academic Indicators
+                    </h5>
+
+                    <div class="chart-container">
+                        <canvas id="averages-chart"
+                                role="img"
+                                aria-label="Average academic indicators">
+                        </canvas>
+                    </div>
+
+                    <p id="averages-summary"
+                       class="small text-secondary mt-3 mb-0">
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="app-card">
+
+            <h5 class="chart-title">Students with Academic Concerns</h5>
+
+            <div class="chart-container">
+                <canvas id="concerns-chart"
+                        role="img"
+                        aria-label="Number of students with concerns by indicator">
+                </canvas>
+            </div>
+
+            <p id="concerns-summary"
+               class="small text-secondary mt-3 mb-0">
+            </p>
+
+            <small class="text-secondary">
+                A student may have concerns across multiple indicators.
+            </small>
+
+        </div>
+
+    </div>
 
 </div>
 
-<div class="app-card text-center py-5">
+{% endblock %}
+{% block extra_js %}
 
-    <i class="bi bi-bar-chart-line fs-1"
-       style="color: var(--primary);">
-    </i>
+<script src="{{ url_for('static', path='vendor/chartjs/chart.umd.min.js') }}"></script>
 
-    <h4 class="mt-3">Academic Dashboard</h4>
-
-    <p class="text-secondary mb-0">
-        Summary cards and analytics will appear here.
-    </p>
-
-</div>
+<script src="{{ url_for('static', path='js/dashboard.js') }}"></script>
 
 {% endblock %}

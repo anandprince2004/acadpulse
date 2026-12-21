@@ -208,3 +208,60 @@ button:focus-visible {
         padding: 16px;
     }
 }
+
+.stat-card {
+    height: 100%;
+    border-left: 4px solid currentColor;
+}
+
+.stat-total {
+    color: var(--primary);
+}
+
+.stat-low {
+    color: var(--priority-low);
+}
+
+.stat-moderate {
+    color: var(--priority-moderate);
+}
+
+.stat-high {
+    color: var(--priority-high);
+}
+
+.stat-icon {
+    display: inline-block;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.chart-title {
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+}
+
+@media (max-width: 575px) {
+    .chart-container {
+        height: 240px;
+    }
+}
