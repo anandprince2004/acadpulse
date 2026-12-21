@@ -63,3 +63,11 @@ def student_details_page(request: Request, student_id: str):
             "student_id": student_id
         }
     )
+
+@router.get("/reports", response_class=HTMLResponse)
+def reports_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="reports.html",
+        context={"page_title": "Reports"}
+    )

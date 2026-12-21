@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-heading">
+
+    <h1>Reports</h1>
+
+    <p>Export student academic performance and support analysis.</p>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-12 col-xl-7">
+
+        <div class="app-card h-100">
+
+            <div class="text-primary display-5 mb-3">
+                <i class="bi bi-file-earmark-spreadsheet"></i>
+            </div>
+
+            <h4>Academic Performance Report</h4>
+
+            <p class="text-secondary">
+
+                Download a comprehensive report containing all student
+                records, academic indicators, support priorities,
+                classification explanations and recommendations.
+
+            </p>
+
+            <div class="border rounded-3 bg-light p-3 mb-4">
+
+                <div class="row g-3">
+
+                    <div class="col-6">
+
+                        <p class="text-secondary small mb-1">
+                            File Format
+                        </p>
+
+                        <strong>CSV (.csv)</strong>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <p class="text-secondary small mb-1">
+                            Report Scope
+                        </p>
+
+                        <strong>All Students</strong>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <p class="text-secondary small mb-1">
+                            Report Columns
+                        </p>
+
+                        <strong>13 Columns</strong>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <p class="text-secondary small mb-1">
+                            Data Source
+                        </p>
+
+                        <strong>Current Database</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <a href="{{ url_for('download_csv_report') }}"
+               class="btn btn-primary">
+
+                <i class="bi bi-download me-2"></i>
+                Download CSV Report
+
+            </a>
+
+            <p class="small text-secondary mt-3 mb-0">
+
+                Compatible with Microsoft Excel, spreadsheet
+                applications and data analysis tools.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-12 col-xl-5">
+
+        <div class="app-card h-100">
+
+            <h5 class="mb-3">
+
+                <i class="bi bi-list-check me-2"></i>
+                Report Contents
+
+            </h5>
+
+            <ul class="list-group list-group-flush small">
+
+                {% for item in [
+                    "Student identifier",
+                    "Attendance percentage",
+                    "Examination marks",
+                    "Assignment completion",
+                    "Attendance concern score",
+                    "Examination concern score",
+                    "Assignment concern score",
+                    "Overall support score",
+                    "Number of indicators raising concerns",
+                    "Support priority category",
+                    "Indicator-level explanations",
+                    "Classification reason",
+                    "Academic support recommendations"
+                ] %}
+
+                    <li class="list-group-item px-0">
+
+                        <i class="bi bi-check-circle-fill
+                                  text-success me-2"></i>
+
+                        {{ item }}
+
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="alert alert-info mt-4">
+
+    <i class="bi bi-info-circle me-1"></i>
+
+    Reports are generated using the latest student records and
+    classification thresholds at the time of download.
+    Mentoring records are not included in this report.
+
+</div>
+
+{% endblock %}
