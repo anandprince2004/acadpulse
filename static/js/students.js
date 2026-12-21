@@ -145,6 +145,106 @@ async function loadStudents() {
     }
 }
 
+let addingStudent = false;
+
+async function addStudent(event) {
+
+    event.preventDefault();
+
+    const form = document.getElementById("add-student-form");
+    const errorBox = document.getElementById("add-student-error");
+    const successBox = document.getElementById("students-success");
+    const saveButton = document.getElementById("save-student");
+
+    const modal = bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("add-student-modal")
+    );
+
+    errorBox.classList.add("d-none");
+    successBox.classList.add("d-none");
+
+    const payload = {
+
+        student_id: document.getElementById("new-student-id")
+            .value.trim().toUpperCase(),
+
+        attendance_percentage:
+            document.getElementById("new-attendance").valueAsNumber,
+
+        examination_marks:
+            document.getElementById("new-marks").valueAsNumber,
+
+        assignment_completion:
+            document.getElementById("new-assignments").valueAsNumber
+
+    };
+
+    if (!/^[A-Z0-9_-]{1,30}$/.test(payload.student_id)) {
+
+        errorBox.textContent = "Invalid student ID.";
+        errorBox.classList.remove("d-none");
+
+        return;
+    }
+
+    const indicators = [
+        payload.attendance_percentage,
+        payload.examination_marks,
+        payload.assignment_completion
+    ];
+
+    if (indicators.some(value =>
+        !Number.isFinite(value) || value < 0 || value > 100
+    )) {
+
+        errorBox.textContent =
+            "All academic indicators must be between 0 and 100.";
+
+        errorBox.classList.remove("d-none");
+
+        return;
+    }
+
+    addingStudent = true;
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    try {
+
+        const student = await AcadPulse.apiRequest("/api/students", {
+            method: "POST",
+            body: payload
+        });
+
+        addingStudent = false;
+
+        modal.hide();
+        form.reset();
+
+        document.getElementById("student-search").value = "";
+        document.getElementById("priority-filter").value = "All";
+
+        successBox.textContent =
+            `Student ${student.student_id} added successfully.`;
+
+        successBox.classList.remove("d-none");
+
+        await loadStudents();
+
+    } catch (error) {
+
+        errorBox.textContent = error.message;
+        errorBox.classList.remove("d-none");
+
+    } finally {
+
+        addingStudent = false;
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Student";
+
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("student-search")
@@ -155,6 +255,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("refresh-students")
         .addEventListener("click", loadStudents);
+
+    document.getElementById("add-student-form")
+        .addEventListener("submit", addStudent);
+
+    const modal = document.getElementById("add-student-modal");
+
+    modal.addEventListener("hide.bs.modal", event => {
+
+        if (addingStudent) {
+            event.preventDefault();
+        }
+
+    });
+
+    modal.addEventListener("hidden.bs.modal", () => {
+
+        document.getElementById("add-student-form").reset();
+
+        document.getElementById("add-student-error")
+            .classList.add("d-none");
+
+    });
 
     loadStudents();
 });
