@@ -6,7 +6,8 @@ Base URL: http://127.0.0.1:8000
 
 Interactive API documentation: /docs
 
-The frontend should use relative API paths.
+The frontend uses relative API paths. The local prototype has no
+authentication. Use only synthetic or anonymized records.
 
 ## Available Endpoints
 
@@ -60,7 +61,8 @@ All fields are mandatory. Academic indicators must be finite
 JSON numbers between 0 and 100.
 
 Student IDs are trimmed, converted to uppercase, and must
-contain 1–30 letters, digits, hyphens or underscores.
+contain 1–30 ASCII letters, digits, hyphens or underscores.
+For example, ` stu003 ` and `STU003` identify the same student.
 
 ## Standard Analyzed Student Response
 
@@ -130,10 +132,8 @@ Required CSV columns:
 
 student_id,attendance_percentage,examination_marks,assignment_completion
 
-Column order may vary.
-
-Maximum file size: 2 MiB.
-Maximum records per upload: 1000.
+- Maximum file size: 2 MiB (HTTP 413 if exceeded).
+- Maximum data rows: 1,000, excluding the header (HTTP 422 if exceeded).
 
 Successful response:
 
@@ -176,7 +176,7 @@ Duplicate identifiers return HTTP 409.
 If both validation errors and duplicate identifiers are
 present, HTTP 422 takes precedence.
 
-An empty CSV dataset containing only the header is rejected.
+A file containing only the header returns HTTP 422.
 
 ## Dashboard Response
 

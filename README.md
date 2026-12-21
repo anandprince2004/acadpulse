@@ -3,7 +3,11 @@
 
 **Turning Academic Insights into Timely Support.**
 
-Developed by Team StackStorm for INNOVI 2026 Hackathon.
+Team StackStorm completed this prototype for Problem Statement 4
+at the INNOVI 2026 Hackathon.
+
+Use synthetic or anonymized records only. The application runs locally
+and does not require a login. Faculty make all academic decisions.
 
 ## Team Members
 
@@ -112,6 +116,9 @@ Install dependencies:
 python -m pip install -r requirements.txt
 ```
 
+For the exact package versions recorded during development, use
+`python -m pip install -r requirements-lock.txt` instead.
+
 ## Running the Application
 
 ```bash
@@ -169,11 +176,14 @@ A blank CSV template is provided in:
 To load the original sample data into an empty database:
 
 1. Open the Data Import page.
-2. Click Download Sample Dataset or select
-`data/sample_students.csv` from the project directory.
-3. Select the downloaded CSV file.
-4. Click Import Students.
-5. Open the Dashboard to view the results.
+2. Select `data/sample_students.csv` or download the sample dataset
+   from the page and select the downloaded file.
+3. Click **Import Students**.
+4. Open the **Dashboard** to review the results.
+
+Each upload accepts up to 1,000 data rows in a UTF-8 CSV file of at
+most 2 MiB. See the [CSV import contract](docs/API_CONTRACT.md#csv-import)
+for the required columns and validation errors.
 
 Existing student records are not overwritten during import.
 CSV imports are atomic: if any record is invalid or contains
@@ -246,11 +256,9 @@ responsiveness, offline and browser console testing.
 - The application is intended for local demonstration, not public deployment.
 - Final academic decisions remain with faculty.
 
-## Development Status
+## Project Status
 
-- Backend implementation: Completed.
-- Backend automated testing: Completed (98 test cases passed).
-- Frontend implementation: Completed.
-- Frontend-backend integration: Completed.
-- Final end-to-end verification: Completed.
-- Demonstration and submission preparation: In progress.
+The team completed the frontend, backend and end-to-end integration
+checks. All 98 automated backend tests passed in the team's final run.
+The team also prepared application screenshots, a backup demonstration
+video and the presentation for judging.

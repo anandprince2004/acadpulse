@@ -50,13 +50,13 @@ Completed contributions:
 - Manual frontend, integration and offline testing.
 - Frontend documentation.
 
-## Joint Responsibilities
+## Joint Work
 
-- Requirements analysis.
-- System architecture and technology selection.
-- End-to-end application testing.
-- Documentation and submission preparation.
-- PowerPoint presentation.
-- Live demonstration.
-- Backup demonstration video.
-- Judges' question-and-answer session.
+- Analyzed the requirements and selected the architecture and technology stack.
+- Integrated the frontend and backend and verified the end-to-end workflow.
+- Prepared the project documentation and application screenshots.
+- Prepared the PowerPoint presentation and backup demonstration video.
+- Prepared the live demonstration and answers to likely judging questions.
+
+See the [AI usage disclosure](../AI_DISCLOSURE.md) for details of
+ChatGPT's assistance and the team's review process.

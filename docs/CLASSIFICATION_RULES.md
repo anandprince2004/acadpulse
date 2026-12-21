@@ -61,12 +61,19 @@ and must remain visible in the individual explanation.
 
 ## Example Classifications
 
-| Attendance | Marks | Assignments | Score | Priority |
-|---:|---:|---:|---:|---|
-| 95 | 85 | 95 | 0 | Low |
-| 59 | 85 | 95 | 2 | Moderate |
-| 70 | 55 | 85 | 2 | High |
-| 54 | 35 | 40 | 6 | High |
+These rows use the [sample dataset](../data/sample_students.csv) and
+default thresholds. The three scores follow the same order as the
+percentage columns.
+
+| Student ID | Attendance | Exam marks | Assignment completion | Scores | Total | Concerns | Priority |
+|---|---:|---:|---:|---|---:|---:|---|
+| STU008 | 75% | 60% | 80% | 0 + 0 + 0 | 0 | 0 | Low |
+| STU009 | 59.99% | 85% | 95% | 2 + 0 + 0 | 2 | 1 | Moderate |
+| STU010 | 70% | 55% | 85% | 1 + 1 + 0 | 2 | 2 | High |
+| STU003 | 54% | 35% | 40% | 2 + 2 + 2 | 6 | 3 | High |
+
+STU009 and STU010 both score 2. Only attendance raises a concern for
+STU009. For STU010, both attendance and exam marks raise concerns.
 
 ## Explainability
 

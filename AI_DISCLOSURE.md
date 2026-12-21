@@ -29,7 +29,10 @@ ChatGPT was used to assist with:
 - Frontend-backend API integration.
 - Responsive layout and accessibility improvements.
 - Frontend debugging and manual testing guidance.
-- Technical documentation and presentation preparation guidance.
+- Technical documentation, including the final Markdown review.
+- Presentation drafting, slide layout, speaker notes and rehearsal scripts.
+- AI-assisted background removal for the INNOVI logo on the title slide.
+- Practice questions, sample answers and a project file guide.
 
 ## AI-Assisted Development Workflow
 
