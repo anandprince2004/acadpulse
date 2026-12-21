@@ -69,6 +69,14 @@
 
                 </a>
 
+                <a href="{{ url_for('import_page') }}"
+                class="nav-link {% if page_title == 'Data Import' %}active{% endif %}"
+                {% if page_title == 'Data Import' %}aria-current="page"{% endif %}>
+
+                    <i class="bi bi-file-earmark-arrow-up-fill"></i>
+                    <span>Data Import</span>
+
+                </a>
                 
             </nav>
 

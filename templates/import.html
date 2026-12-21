@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-heading">
+    <h1>Data Import</h1>
+    <p>Upload student academic records in bulk using a CSV file.</p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-12 col-xl-7">
+
+        <div class="app-card">
+
+            <h5 class="mb-3">
+                <i class="bi bi-cloud-arrow-up me-2"></i>
+                Upload Student Data
+            </h5>
+
+            <form id="import-form">
+
+                <div class="border rounded-3 p-4 bg-light mb-3">
+
+                    <div class="text-center mb-4">
+
+                        <i class="bi bi-file-earmark-spreadsheet
+                                  display-4 text-primary"></i>
+
+                        <h6 class="mt-3">Select a CSV file</h6>
+
+                        <p class="text-secondary small mb-0">
+                            Maximum 2 MB and 1,000 student records.
+                        </p>
+
+                    </div>
+
+                    <label for="csv-file" class="form-label">
+                        Student Data File
+                    </label>
+
+                    <input type="file"
+                           id="csv-file"
+                           class="form-control"
+                           accept=".csv,text/csv"
+                           required>
+
+                </div>
+
+                <div class="alert alert-warning small">
+
+                    <i class="bi bi-shield-check me-1"></i>
+
+                    Use only synthetic or anonymized student data.
+                    Existing student records will not be overwritten.
+
+                </div>
+
+                <button type="submit"
+                        id="import-button"
+                        class="btn btn-primary">
+
+                    <i class="bi bi-upload me-1"></i>
+                    Import Students
+
+                </button>
+
+            </form>
+
+            <div id="import-success"
+                 class="alert alert-success mt-3 mb-0 d-none"
+                 role="status">
+            </div>
+
+            <div id="import-error"
+                 class="alert alert-danger mt-3 mb-0 d-none"
+                 role="alert">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-12 col-xl-5">
+
+        <div class="app-card">
+
+            <h5 class="mb-3">
+                <i class="bi bi-download me-2"></i>
+                CSV Resources
+            </h5>
+
+            <p class="text-secondary small">
+                Download the template or use the synthetic sample
+                dataset to test AcadPulse.
+            </p>
+
+            <div class="d-grid gap-2">
+
+                <a href="{{ url_for('download_student_template') }}"
+                   class="btn btn-outline-primary">
+
+                    <i class="bi bi-file-earmark-arrow-down me-1"></i>
+                    Download CSV Template
+
+                </a>
+
+                <a href="{{ url_for('download_sample_students') }}"
+                   class="btn btn-outline-secondary">
+
+                    <i class="bi bi-file-earmark-arrow-down me-1"></i>
+                    Download Sample Dataset
+
+                </a>
+
+            </div>
+
+            <hr>
+
+            <h6>Required CSV Columns</h6>
+
+            <ul class="list-group list-group-flush small">
+
+                <li class="list-group-item px-0">
+                    <code>student_id</code>
+                </li>
+
+                <li class="list-group-item px-0">
+                    <code>attendance_percentage</code>
+                </li>
+
+                <li class="list-group-item px-0">
+                    <code>examination_marks</code>
+                </li>
+
+                <li class="list-group-item px-0">
+                    <code>assignment_completion</code>
+                </li>
+
+            </ul>
+
+            <h6 class="mt-4">Import Guidelines</h6>
+
+            <ul class="small text-secondary mb-0">
+
+                <li>Use unique student identifiers.</li>
+                <li>Academic indicators must be between 0 and 100.</li>
+                <li>Save files in UTF-8 CSV format.</li>
+                <li>All records must pass validation before import.</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="validation-section" class="app-card mt-4 d-none">
+
+    <h5 class="text-danger mb-3">
+
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        CSV Validation Errors
+
+    </h5>
+
+    <p class="text-secondary small">
+        Correct the following errors and upload the file again.
+    </p>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-light">
+
+                <tr>
+                    <th scope="col">CSV Row</th>
+                    <th scope="col">Field</th>
+                    <th scope="col">Error Description</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="validation-errors"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<div class="mt-4">
+
+    <a href="{{ url_for('students_page') }}"
+       class="btn btn-outline-secondary">
+
+        <i class="bi bi-people me-1"></i>
+        View Student Records
+
+    </a>
+
+</div>
+
+{% endblock %}
+{% block extra_js %}
+
+<script src="{{ url_for('static', path='js/import.js') }}"></script>
+
+{% endblock %}

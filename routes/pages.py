@@ -1,6 +1,6 @@
 from pathlib import Path
 from fastapi import APIRouter, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.templating import Jinja2Templates
 
 router = APIRouter(include_in_schema=False)
@@ -25,4 +25,30 @@ def students_page(request: Request):
         request=request,
         name="students.html",
         context={"page_title": "Student Records"}
+    )
+
+@router.get("/import", response_class=HTMLResponse)
+def import_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="import.html",
+        context={"page_title": "Data Import"}
+    )
+
+
+@router.get("/import/template")
+def download_student_template():
+    return FileResponse(
+        path=BASE_DIR / "data" / "student_template.csv",
+        filename="student_template.csv",
+        media_type="text/csv"
+    )
+
+
+@router.get("/import/sample")
+def download_sample_students():
+    return FileResponse(
+        path=BASE_DIR / "data" / "sample_students.csv",
+        filename="sample_students.csv",
+        media_type="text/csv"
     )
