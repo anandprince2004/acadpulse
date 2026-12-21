@@ -127,8 +127,6 @@ async function loadStudentDetails() {
     errorBox.classList.add("d-none");
     content.classList.add("d-none");
 
-    loadMentoringRecords();
-
     try {
 
         const student = await AcadPulse.apiRequest(
@@ -138,6 +136,8 @@ async function loadStudentDetails() {
         renderStudentDetails(student);
 
         content.classList.remove("d-none");
+
+        loadMentoringRecords();
 
     } catch (error) {
 
