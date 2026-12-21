@@ -3,17 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{{ page_title }} | AcadPulse</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='vendor/bootstrap/bootstrap.min.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
 </head>
-<body>
 
-    <h1>AcadPulse</h1>
+<body class="bg-light">
 
-    <h2>Student Academic Support and Performance Analysis System</h2>
+    <div class="container py-5">
 
-    <p>Turning Academic Insights into Timely Support.</p>
+        <h1 class="text-primary">
+            <i class="bi bi-activity"></i>
+            AcadPulse
+        </h1>
 
-    <p>Frontend initialized successfully.</p>
+        <h2 class="h4">
+            Student Academic Support and Performance Analysis System
+        </h2>
+
+        <p class="text-secondary">
+            Turning Academic Insights into Timely Support.
+        </p>
+
+        <div class="alert alert-success mt-4">
+            <i class="bi bi-check-circle"></i>
+            Frontend dependencies loaded successfully.
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', path='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+
+    <script src="{{ url_for('static', path='vendor/chartjs/chart.umd.min.js') }}"></script>
 
 </body>
 </html>
