@@ -1,45 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{% block content %}
 
-    <title>{{ page_title }} | AcadPulse</title>
+<div class="page-heading">
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', path='vendor/bootstrap/bootstrap.min.css') }}">
+    <h1>Academic Overview</h1>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', path='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
-</head>
+    <p>Student performance and academic support priorities.</p>
 
-<body class="bg-light">
+</div>
 
-    <div class="container py-5">
+<div class="app-card text-center py-5">
 
-        <h1 class="text-primary">
-            <i class="bi bi-activity"></i>
-            AcadPulse
-        </h1>
+    <i class="bi bi-bar-chart-line fs-1"
+       style="color: var(--primary);">
+    </i>
 
-        <h2 class="h4">
-            Student Academic Support and Performance Analysis System
-        </h2>
+    <h4 class="mt-3">Academic Dashboard</h4>
 
-        <p class="text-secondary">
-            Turning Academic Insights into Timely Support.
-        </p>
+    <p class="text-secondary mb-0">
+        Summary cards and analytics will appear here.
+    </p>
 
-        <div class="alert alert-success mt-4">
-            <i class="bi bi-check-circle"></i>
-            Frontend dependencies loaded successfully.
-        </div>
+</div>
 
-    </div>
-
-    <script src="{{ url_for('static', path='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
-
-    <script src="{{ url_for('static', path='vendor/chartjs/chart.umd.min.js') }}"></script>
-
-</body>
-</html>
+{% endblock %}

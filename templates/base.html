@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title }} | AcadPulse</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='vendor/bootstrap/bootstrap.min.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <aside class="offcanvas-lg offcanvas-start app-sidebar"
+           tabindex="-1"
+           id="sidebar"
+           aria-label="Application navigation">
+
+        <div class="offcanvas-header d-lg-none">
+            <h5 class="offcanvas-title">Navigation</h5>
+
+            <button type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="offcanvas"
+                    data-bs-target="#sidebar"
+                    aria-label="Close navigation">
+            </button>
+        </div>
+
+        <div class="offcanvas-body sidebar-body">
+
+            <!-- Branding -->
+            <a href="{{ url_for('dashboard_page') }}" class="brand">
+
+                <span class="brand-icon">
+                    <i class="bi bi-activity"></i>
+                </span>
+
+                <span>Acad<span class="brand-accent">Pulse</span></span>
+
+            </a>
+
+            <nav class="app-nav" aria-label="Main navigation">
+
+                <a href="{{ url_for('dashboard_page') }}"
+                   class="nav-link {% if page_title == 'Dashboard' %}active{% endif %}"
+                   {% if page_title == 'Dashboard' %}aria-current="page"{% endif %}>
+
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Dashboard</span>
+
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <strong>Team StackStorm</strong>
+                <small>INNOVI 2026</small>
+            </div>
+
+        </div>
+    </aside>
+
+    <div class="app-main">
+
+        <header class="app-header">
+
+            <button class="btn btn-outline-secondary d-lg-none"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#sidebar"
+                    aria-controls="sidebar"
+                    aria-label="Open navigation">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+            <span class="header-title">{{ page_title }}</span>
+
+        </header>
+
+        <main class="app-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="app-footer">
+            Decision support only. Final academic support decisions
+            remain with faculty.
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', path='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
