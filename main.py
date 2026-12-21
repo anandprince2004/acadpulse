@@ -7,7 +7,12 @@ from routes.dashboard import router as dashboard_router
 from routes.reports import router as reports_router
 from routes.rules import router as rules_router
 from routes.analysis import router as analysis_router
-from routes.mentoring import router as mentoring_router
+from routes.mentoring import router as mentoring_router 
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+from routes.pages import router as pages_router
+
+BASE_DIR = Path(__file__).resolve().parent
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -31,6 +36,14 @@ def create_app(db_path=DB_PATH):
     app.include_router(analysis_router)
     app.include_router(mentoring_router)
 
+    app.mount(
+        "/static",
+        StaticFiles(directory=str(BASE_DIR / "static")),
+        name="static"
+    )
+
+    app.include_router(pages_router)
+    
     @app.get("/api/health", tags=["System"])
     def health_check():
         return {
