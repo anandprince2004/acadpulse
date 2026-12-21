@@ -108,6 +108,14 @@ function renderStudents() {
 
         const actions = document.createElement("div");
         actions.className = "d-flex gap-2";
+        
+        const viewButton = document.createElement("a");
+
+        viewButton.className = "btn btn-sm btn-outline-primary";
+        viewButton.textContent = "View";
+
+        viewButton.href =
+            `/students/${encodeURIComponent(student.student_id)}`;
 
         const editButton = document.createElement("button");
 
@@ -129,7 +137,7 @@ function renderStudents() {
             deleteStudent(student.student_id, deleteButton);
         });
 
-        actions.append(editButton, deleteButton);
+        actions.append(viewButton, editButton, deleteButton);
         actionsCell.appendChild(actions);
         row.appendChild(actionsCell);
 

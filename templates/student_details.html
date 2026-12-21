@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-heading d-flex flex-wrap
+            justify-content-between align-items-center gap-3">
+
+    <div>
+        <h1>Student Analysis</h1>
+        <p>Individual academic performance and support assessment.</p>
+    </div>
+
+    <a href="{{ url_for('students_page') }}"
+       class="btn btn-outline-secondary">
+
+        <i class="bi bi-arrow-left me-1"></i>
+        Back to Student Records
+
+    </a>
+
+</div>
+
+<div id="details-loading" class="text-center py-5" role="status">
+
+    <div class="spinner-border text-primary"></div>
+
+    <p class="mt-3">Loading student analysis...</p>
+
+</div>
+
+<div id="details-error"
+     class="alert alert-danger d-none"
+     role="alert">
+</div>
+
+<div id="details-content"
+     data-student-id="{{ student_id }}"
+     class="d-none">
+
+    <div class="app-card mb-4">
+
+        <div class="d-flex flex-wrap
+                    justify-content-between align-items-center gap-3">
+
+            <div>
+
+                <p class="text-secondary small mb-1">Student ID</p>
+
+                <h3 id="detail-student-id" class="mb-0"></h3>
+
+            </div>
+
+            <span id="detail-priority"
+                  class="badge fs-6">
+            </span>
+
+        </div>
+
+        <hr>
+
+        <div class="row g-3">
+
+            <div class="col-6">
+
+                <p class="text-secondary small mb-1">
+                    Support Score
+                </p>
+
+                <h4 id="detail-score" class="mb-0"></h4>
+
+            </div>
+
+            <div class="col-6">
+
+                <p class="text-secondary small mb-1">
+                    Indicators Raising Concerns
+                </p>
+
+                <h4 id="detail-concerns" class="mb-0"></h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-md-4">
+
+            <div class="app-card h-100">
+
+                <div class="text-primary fs-3 mb-2">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+
+                <p class="text-secondary mb-1">Attendance</p>
+
+                <h3 id="detail-attendance"></h3>
+
+                <span id="attendance-status" class="badge"></span>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+            <div class="app-card h-100">
+
+                <div class="text-primary fs-3 mb-2">
+                    <i class="bi bi-mortarboard"></i>
+                </div>
+
+                <p class="text-secondary mb-1">Examination Marks</p>
+
+                <h3 id="detail-marks"></h3>
+
+                <span id="examination-status" class="badge"></span>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+            <div class="app-card h-100">
+
+                <div class="text-primary fs-3 mb-2">
+                    <i class="bi bi-journal-check"></i>
+                </div>
+
+                <p class="text-secondary mb-1">Assignment Completion</p>
+
+                <h3 id="detail-assignments"></h3>
+
+                <span id="assignment-status" class="badge"></span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-12 col-xl-7">
+
+            <div class="app-card h-100">
+
+                <h5 class="mb-3">
+
+                    <i class="bi bi-info-circle me-2"></i>
+                    Classification Explanation
+
+                </h5>
+
+                <div id="classification-reason"
+                     class="alert alert-light border">
+                </div>
+
+                <h6>Indicator Analysis</h6>
+
+                <ul id="indicator-reasons"
+                    class="list-group list-group-flush">
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-xl-5">
+
+            <div class="app-card h-100">
+
+                <h5 class="mb-3">
+
+                    <i class="bi bi-lightbulb me-2"></i>
+                    Support Recommendations
+
+                </h5>
+
+                <ul id="support-recommendations"
+                    class="list-group list-group-flush">
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="alert alert-info mt-4 mb-0">
+
+        <i class="bi bi-info-circle me-1"></i>
+
+        These results are intended to support faculty decisions.
+        Recommendations should be reviewed alongside individual
+        student circumstances.
+
+    </div>
+
+</div>
+
+{% endblock %}
+{% block extra_js %}
+
+<script src="{{ url_for('static', path='js/student_details.js') }}"></script>
+
+{% endblock %}

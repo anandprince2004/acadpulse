@@ -61,7 +61,7 @@
                 </a>
 
                 <a href="{{ url_for('students_page') }}"
-                    class="nav-link {% if page_title == 'Student Records' %}active{% endif %}"
+                    class="nav-link {% if page_title in ['Student Records', 'Student Analysis'] %}active{% endif %}"
                     {% if page_title == 'Student Records' %}aria-current="page"{% endif %}>
 
                         <i class="bi bi-people-fill"></i>
@@ -70,8 +70,8 @@
                 </a>
 
                 <a href="{{ url_for('import_page') }}"
-                class="nav-link {% if page_title == 'Data Import' %}active{% endif %}"
-                {% if page_title == 'Data Import' %}aria-current="page"{% endif %}>
+                    class="nav-link {% if page_title == 'Data Import' %}active{% endif %}"
+                    {% if page_title == 'Data Import' %}aria-current="page"{% endif %}>
 
                     <i class="bi bi-file-earmark-arrow-up-fill"></i>
                     <span>Data Import</span>

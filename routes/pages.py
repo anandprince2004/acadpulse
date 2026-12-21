@@ -52,3 +52,14 @@ def download_sample_students():
         filename="sample_students.csv",
         media_type="text/csv"
     )
+
+@router.get("/students/{student_id}", response_class=HTMLResponse)
+def student_details_page(request: Request, student_id: str):
+    return templates.TemplateResponse(
+        request=request,
+        name="student_details.html",
+        context={
+            "page_title": "Student Analysis",
+            "student_id": student_id
+        }
+    )
