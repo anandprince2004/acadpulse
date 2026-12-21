@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-heading">
+
+    <h1>What-If Academic Analysis</h1>
+
+    <p>Explore how hypothetical academic changes affect support priorities.</p>
+
+</div>
+
+<div class="alert alert-info">
+
+    <i class="bi bi-info-circle me-1"></i>
+
+    This simulator uses the current classification rules.
+    It does not predict future performance or modify stored records.
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-12 col-xl-5">
+
+        <div class="app-card">
+
+            <h5 class="mb-4">
+
+                <i class="bi bi-sliders me-2"></i>
+                Simulation Parameters
+
+            </h5>
+
+            <form id="simulation-form">
+
+                <fieldset id="simulation-fields">
+
+                    <div class="mb-3">
+
+                        <label for="simulation-student-id"
+                               class="form-label">
+                            Student ID
+                        </label>
+
+                        <div class="input-group">
+
+                            <input type="text"
+                                   id="simulation-student-id"
+                                   class="form-control"
+                                   maxlength="30"
+                                   placeholder="e.g. STU003"
+                                   required>
+
+                            <button type="button"
+                                    id="load-existing-student"
+                                    class="btn btn-outline-secondary">
+
+                                Load Record
+
+                            </button>
+
+                        </div>
+
+                        <div class="form-text">
+
+                            Load an existing student or enter a
+                            hypothetical student identifier.
+
+                        </div>
+
+                    </div>
+
+                    {% for key, label in [
+                        ("attendance", "Attendance"),
+                        ("marks", "Examination Marks"),
+                        ("assignments", "Assignment Completion")
+                    ] %}
+
+                        <div class="mb-3">
+
+                            <label for="simulation-{{ key }}"
+                                   class="form-label">
+
+                                {{ label }} (%)
+
+                            </label>
+
+                            <input type="number"
+                                   id="simulation-{{ key }}"
+                                   class="form-control"
+                                   min="0"
+                                   max="100"
+                                   step="any"
+                                   required>
+
+                        </div>
+
+                    {% endfor %}
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <button type="submit"
+                                id="run-simulation"
+                                class="btn btn-primary">
+
+                            <i class="bi bi-play-fill me-1"></i>
+                            Run Simulation
+
+                        </button>
+
+                        <button type="reset"
+                                class="btn btn-outline-secondary">
+
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+            <div id="simulation-error"
+                 class="alert alert-danger mt-3 d-none"
+                 role="alert">
+            </div>
+
+            <div id="simulation-status"
+                 class="text-secondary small mt-3"
+                 role="status">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-12 col-xl-7">
+
+        <div id="simulation-empty"
+             class="app-card text-center py-5">
+
+            <i class="bi bi-graph-up-arrow display-4 text-primary"></i>
+
+            <h5 class="mt-3">No Simulation Results</h5>
+
+            <p class="text-secondary mb-0">
+
+                Enter academic indicators and run a simulation.
+
+            </p>
+
+        </div>
+
+        <div id="simulation-results" class="d-none">
+
+            <div class="app-card mb-4">
+
+                <h5 class="mb-4">Simulation Results</h5>
+
+                <div id="simulation-comparison"
+                     class="row g-3 mb-4 d-none">
+
+                    <div class="col-12 col-sm-6">
+
+                        <div class="border rounded-3 p-3 h-100">
+
+                            <p class="text-secondary small">
+                                Loaded Student Record
+                            </p>
+
+                            <span id="original-priority"
+                                  class="badge">
+                            </span>
+
+                            <h4 id="original-score"
+                                class="mt-3 mb-0">
+                            </h4>
+
+                            <small class="text-secondary">
+                                Support Score
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+
+                        <div class="border rounded-3 p-3 h-100">
+
+                            <p class="text-secondary small">
+                                Simulated Outcome
+                            </p>
+
+                            <span id="comparison-priority"
+                                  class="badge">
+                            </span>
+
+                            <h4 id="comparison-score"
+                                class="mt-3 mb-0">
+                            </h4>
+
+                            <small class="text-secondary">
+                                Support Score
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="text-secondary small mb-2">
+                    Simulated Support Priority
+                </p>
+
+                <span id="simulated-priority"
+                      class="badge fs-6">
+                </span>
+
+                <div class="row g-3 mt-3">
+
+                    <div class="col-6">
+
+                        <p class="text-secondary small mb-1">
+                            Support Score
+                        </p>
+
+                        <h4 id="simulated-score"></h4>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <p class="text-secondary small mb-1">
+                            Indicators Raising Concerns
+                        </p>
+
+                        <h4 id="simulated-concerns"></h4>
+
+                    </div>
+
+                </div>
+
+                <div id="simulated-reason"
+                     class="alert alert-light border mt-3 mb-0">
+                </div>
+
+            </div>
+
+            <div class="app-card mb-4">
+
+                <h5>Indicator Analysis</h5>
+
+                <ul id="simulated-reasons"
+                    class="list-group list-group-flush">
+                </ul>
+
+            </div>
+
+            <div class="app-card">
+
+                <h5>
+
+                    <i class="bi bi-lightbulb me-2"></i>
+                    Support Recommendations
+
+                </h5>
+
+                <ul id="simulated-recommendations"
+                    class="list-group list-group-flush">
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+{% block extra_js %}
+
+<script src="{{ url_for('static', path='js/simulator.js') }}"></script>
+
+{% endblock %}

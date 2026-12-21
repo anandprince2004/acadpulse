@@ -79,3 +79,12 @@ def settings_page(request: Request):
         name="settings.html",
         context={"page_title": "Classification Settings"}
     )
+
+@router.get("/simulator", response_class=HTMLResponse)
+def simulator_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="simulator.html",
+        context={"page_title": "What-If Analysis"}
+    )
+

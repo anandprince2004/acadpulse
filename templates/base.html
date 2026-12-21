@@ -87,6 +87,15 @@
 
                 </a>
 
+                <a href="{{ url_for('simulator_page') }}"
+                    class="nav-link {% if page_title == 'What-If Analysis' %}active{% endif %}"
+                    {% if page_title == 'What-If Analysis' %}aria-current="page"{% endif %}>
+
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <span>What-If Analysis</span>
+
+                </a>
+
                 <a href="{{ url_for('settings_page') }}"
                     class="nav-link {% if page_title == 'Classification Settings' %}active{% endif %}"
                     {% if page_title == 'Classification Settings' %}aria-current="page"{% endif %}>
