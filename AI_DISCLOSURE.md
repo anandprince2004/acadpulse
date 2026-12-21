@@ -23,7 +23,6 @@ ChatGPT was used to assist with:
 - Debugging and troubleshooting.
 - Synthetic sample dataset generation.
 - Automated test case development.
-- Technical documentation.
 - Frontend UI/UX design and implementation planning.
 - HTML, CSS, JavaScript and Jinja2 code generation.
 - Bootstrap and Chart.js integration.
@@ -31,6 +30,22 @@ ChatGPT was used to assist with:
 - Responsive layout and accessibility improvements.
 - Frontend debugging and manual testing guidance.
 - Technical documentation and presentation preparation guidance.
+
+## AI-Assisted Development Workflow
+
+ChatGPT was used through separate project coordination,
+backend development and frontend development conversations.
+
+The main coordination conversation established the project
+requirements, technology stack, architecture, classification
+rules, database schema, API contract and work allocation.
+
+The individual development conversations assisted the
+respective team members with implementation, debugging,
+testing and technical explanations.
+
+Git and GitHub were used to maintain and integrate the
+project source code.
 
 ## Human Contribution
 

@@ -23,6 +23,17 @@ It does not make automatic academic decisions.
   above the severe threshold.
 - Score 2: Value is below the severe threshold.
 
+All academic indicators must be finite numeric percentages
+between 0 and 100.
+
+Attendance represents the student's attendance percentage.
+Examination marks represent marks normalized to a percentage.
+Assignment completion represents the percentage of assigned
+work completed, rather than marks obtained in assignments.
+
+Invalid or missing academic indicators are rejected rather
+than assigned a support score.
+
 ## Overall Support Score
 
 Total Score = Attendance Score + Examination Score
@@ -76,6 +87,10 @@ changing the source code.
 
 Thresholds are persisted in SQLite. Classification
 results are generated dynamically using current rules.
+
+Each severe threshold must be lower than its corresponding
+preferred threshold. Both thresholds must be between
+0 and 100.
 
 ## Limitations
 

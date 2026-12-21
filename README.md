@@ -133,6 +133,14 @@ http://127.0.0.1:8000/api/health
 The SQLite database is initialized automatically when
 the application starts.
 
+Application data is stored locally in `data/acadpulse.db`.
+
+The database is created automatically if it does not exist.
+Student records, classification thresholds and mentoring
+records persist between application restarts.
+
+The runtime database file is excluded from Git version control.
+
 ## Application Pages
 
 | Page | Route |
@@ -161,11 +169,15 @@ A blank CSV template is provided in:
 To load the original sample data into an empty database:
 
 1. Open the Data Import page.
-2. Select the sample dataset.
-3. Click Import Students.
-4. Open the Dashboard to view the results.
+2. Click Download Sample Dataset or select
+`data/sample_students.csv` from the project directory.
+3. Select the downloaded CSV file.
+4. Click Import Students.
+5. Open the Dashboard to view the results.
 
 Existing student records are not overwritten during import.
+CSV imports are atomic: if any record is invalid or contains
+a duplicate student identifier, the entire import is rejected.
 
 ## Expected Sample Dashboard Results
 
@@ -181,6 +193,13 @@ Using the original dataset and default classification thresholds:
 | Average Examination Marks | 63.50% |
 | Average Assignment Completion | 79.20% |
 
+The expected results assume that the database contains only
+the original ten sample student records and that the default
+classification thresholds are active.
+
+The dashboard displays percentage values rounded to one
+decimal place.
+
 ## Offline Support
 
 Bootstrap, Bootstrap Icons and Chart.js are hosted locally
@@ -189,6 +208,11 @@ inside the `static/vendor` directory.
 Once Python dependencies have been installed, the application
 does not require internet access or external paid services
 for its core functionality.
+
+The core application interface uses locally hosted frontend
+dependencies. The automatically generated Swagger UI
+documentation may require internet access for its default
+frontend assets.
 
 ## Testing
 
@@ -224,7 +248,9 @@ responsiveness, offline and browser console testing.
 
 ## Development Status
 
-- Backend implementation and testing: Completed.
+- Backend implementation: Completed.
+- Backend module testing: Completed.
 - Frontend implementation: Completed.
 - Frontend-backend integration: Completed.
-- Manual application verification: Completed.
+- Final end-to-end verification: Pending.
+- Demonstration and submission preparation: In progress.

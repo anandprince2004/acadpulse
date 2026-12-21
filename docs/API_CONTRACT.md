@@ -30,6 +30,19 @@ The frontend should use relative API paths.
 | PUT | /api/rules | Update classification thresholds | 200 |
 | POST | /api/analyze | Non-persistent what-if analysis | 200 |
 
+## CSV Resource Downloads
+
+The following application routes provide downloadable
+CSV resources:
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/import/template` | Download the blank student CSV template |
+| GET | `/import/sample` | Download the synthetic sample dataset |
+
+These routes return CSV files and are not included in
+the automatically generated API documentation.
+
 ## Student Creation and What-if Analysis
 
 Content-Type: application/json
@@ -151,6 +164,20 @@ CSV validation error example:
 }
 ```
 
+The CSV file must use UTF-8 encoding. UTF-8 files containing
+a byte order mark (BOM) are also supported.
+
+The file must contain exactly the four required columns,
+although their order may vary.
+
+Malformed files and invalid headers return HTTP 400.
+Invalid records return HTTP 422.
+Duplicate identifiers return HTTP 409.
+If both validation errors and duplicate identifiers are
+present, HTTP 422 takes precedence.
+
+An empty CSV dataset containing only the header is rejected.
+
 ## Dashboard Response
 
 GET /api/dashboard
@@ -178,6 +205,12 @@ using the default classification rules:
   }
 }
 ```
+
+Average academic indicator values are rounded to a maximum
+of three decimal places by the backend.
+
+The frontend may apply additional display formatting
+without modifying the underlying values.
 
 Empty datasets return zero counts and null averages.
 
@@ -222,6 +255,28 @@ Filename: acadpulse_student_report.csv
 The report contains 13 columns, including academic
 indicators, individual scores, overall priority,
 classification reasons and recommendations.
+
+The CSV report contains the following columns, in order:
+
+1. `student_id`
+2. `attendance_percentage`
+3. `examination_marks`
+4. `assignment_completion`
+5. `attendance_score`
+6. `examination_score`
+7. `assignment_score`
+8. `support_score`
+9. `concern_count`
+10. `support_priority`
+11. `reasons`
+12. `classification_reason`
+13. `recommendations`
+
+Multiple reasons and recommendations are joined using
+a pipe (`|`) separator.
+
+When no student records exist, the report contains only
+the CSV headers.
 
 ## What-if Analysis
 
@@ -270,7 +325,11 @@ Content-Type: application/json
 }
 ```
 
-Timestamps are generated automatically in UTC.
+Timestamps are generated automatically in UTC and returned
+in the `YYYY-MM-DD HH:MM:SS` format.
+
+The frontend converts these timestamps to Indian Standard
+Time (IST) for display.
 
 ### Mentoring List Response
 
@@ -311,9 +370,13 @@ An empty list returns:
 | 422 | Invalid request data or CSV validation failure |
 | 500 | Unexpected server error |
 
-Errors are returned under the detail property, which may
-contain a string, validation error array or structured
-CSV error object.
+Handled API errors are returned under the `detail` property,
+which may contain a string, a validation error array or a
+structured CSV error object.
+
+Unexpected server errors may return a generic HTTP 500
+response. The frontend provides a fallback error message
+when a structured error response is unavailable.
 
 ## Integration Guidelines
 
