@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-heading d-flex flex-wrap
+            justify-content-between align-items-center gap-3">
+
+    <div>
+
+        <h1>Classification Settings</h1>
+
+        <p>Configure academic support classification thresholds.</p>
+
+    </div>
+
+    <button id="reload-rules"
+            type="button"
+            class="btn btn-outline-secondary">
+
+        <i class="bi bi-arrow-clockwise me-1"></i>
+        Reload Saved Settings
+
+    </button>
+
+</div>
+
+<div class="alert alert-warning">
+
+    <i class="bi bi-exclamation-triangle me-1"></i>
+
+    Changing these thresholds affects the classification of all
+    student records, dashboard analytics, reports and what-if analysis.
+
+</div>
+
+<div id="settings-loading" class="text-center py-5" role="status">
+
+    <div class="spinner-border text-primary"></div>
+
+    <p class="mt-3">Loading classification settings...</p>
+
+</div>
+
+<div id="settings-error"
+     class="alert alert-danger d-none"
+     role="alert">
+</div>
+
+<div id="settings-success"
+     class="alert alert-success d-none"
+     role="status">
+</div>
+
+<div id="settings-content" class="d-none">
+
+    <div class="row g-4">
+
+        <div class="col-12 col-xl-7">
+
+            <div class="app-card">
+
+                <h5 class="mb-3">
+
+                    <i class="bi bi-sliders me-2"></i>
+                    Academic Indicator Thresholds
+
+                </h5>
+
+                <form id="settings-form">
+
+                    <fieldset id="settings-fields" disabled>
+
+                        {% for key, label in [
+                            ("attendance", "Attendance"),
+                            ("examination", "Examination Marks"),
+                            ("assignment", "Assignment Completion")
+                        ] %}
+
+                            <div class="border rounded-3 p-3 mb-3">
+
+                                <h6 class="mb-3">{{ label }}</h6>
+
+                                <div class="row g-3">
+
+                                    <div class="col-12 col-sm-6">
+
+                                        <label for="{{ key }}-preferred"
+                                               class="form-label">
+
+                                            Preferred Threshold (%)
+
+                                        </label>
+
+                                        <input type="number"
+                                               id="{{ key }}-preferred"
+                                               class="form-control"
+                                               min="0"
+                                               max="100"
+                                               step="any"
+                                               required>
+
+                                    </div>
+
+                                    <div class="col-12 col-sm-6">
+
+                                        <label for="{{ key }}-severe"
+                                               class="form-label">
+
+                                            Severe Threshold (%)
+
+                                        </label>
+
+                                        <input type="number"
+                                               id="{{ key }}-severe"
+                                               class="form-control"
+                                               min="0"
+                                               max="100"
+                                               step="any"
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                        <p class="form-text mb-3">
+
+                            Each severe threshold must be lower
+                            than its corresponding preferred threshold.
+
+                        </p>
+
+                        <button id="save-rules"
+                                class="btn btn-primary"
+                                type="submit">
+
+                            <i class="bi bi-check-lg me-1"></i>
+                            Save Settings
+
+                        </button>
+
+                    </fieldset>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-xl-5">
+
+            <div class="app-card">
+
+                <h5 class="mb-3">
+
+                    <i class="bi bi-info-circle me-2"></i>
+                    How Classification Works
+
+                </h5>
+
+                <h6>Indicator Scoring</h6>
+
+                <ul class="list-group list-group-flush mb-4">
+
+                    <li class="list-group-item px-0">
+
+                        <span class="badge text-bg-success me-2">
+                            Score 0
+                        </span>
+
+                        Meets or exceeds the preferred threshold.
+
+                    </li>
+
+                    <li class="list-group-item px-0">
+
+                        <span class="badge text-bg-warning me-2">
+                            Score 1
+                        </span>
+
+                        Below the preferred threshold but at
+                        or above the severe threshold.
+
+                    </li>
+
+                    <li class="list-group-item px-0">
+
+                        <span class="badge text-bg-danger me-2">
+                            Score 2
+                        </span>
+
+                        Below the severe threshold.
+
+                    </li>
+
+                </ul>
+
+                <h6>Overall Support Priority</h6>
+
+                <ul class="list-group list-group-flush mb-4">
+
+                    <li class="list-group-item px-0">
+
+                        <span class="badge text-bg-success">Low</span>
+
+                        <p class="small mt-2 mb-0">
+                            Total support score is zero.
+                        </p>
+
+                    </li>
+
+                    <li class="list-group-item px-0">
+
+                        <span class="badge text-bg-warning">
+                            Moderate
+                        </span>
+
+                        <p class="small mt-2 mb-0">
+                            Total score is 1–2 with only one
+                            indicator raising a concern.
+                        </p>
+
+                    </li>
+
+                    <li class="list-group-item px-0">
+
+                        <span class="badge text-bg-danger">High</span>
+
+                        <p class="small mt-2 mb-0">
+                            Total score is at least 3, or two or
+                            more indicators raise concerns.
+                        </p>
+
+                    </li>
+
+                </ul>
+
+                <h6>Original Default Thresholds</h6>
+
+                <div class="table-responsive">
+
+                    <table class="table table-sm small align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+                                <th>Indicator</th>
+                                <th>Preferred</th>
+                                <th>Severe</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Attendance</td>
+                                <td>75%</td>
+                                <td>60%</td>
+                            </tr>
+
+                            <tr>
+                                <td>Examination</td>
+                                <td>60%</td>
+                                <td>40%</td>
+                            </tr>
+
+                            <tr>
+                                <td>Assignments</td>
+                                <td>80%</td>
+                                <td>50%</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="small text-secondary mb-0">
+
+                    Default thresholds are prototype assumptions,
+                    not official institutional criteria.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+{% block extra_js %}
+
+<script src="{{ url_for('static', path='js/settings.js') }}"></script>
+
+{% endblock %}

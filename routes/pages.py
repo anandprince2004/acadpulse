@@ -71,3 +71,11 @@ def reports_page(request: Request):
         name="reports.html",
         context={"page_title": "Reports"}
     )
+
+@router.get("/settings", response_class=HTMLResponse)
+def settings_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="settings.html",
+        context={"page_title": "Classification Settings"}
+    )

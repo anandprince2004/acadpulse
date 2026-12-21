@@ -87,6 +87,15 @@
 
                 </a>
 
+                <a href="{{ url_for('settings_page') }}"
+                    class="nav-link {% if page_title == 'Classification Settings' %}active{% endif %}"
+                    {% if page_title == 'Classification Settings' %}aria-current="page"{% endif %}>
+
+                        <i class="bi bi-gear-fill"></i>
+                        <span>Settings</span>
+
+                </a>
+
             </nav>
 
             <div class="sidebar-footer">
