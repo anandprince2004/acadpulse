@@ -39,7 +39,6 @@
 
         <div class="offcanvas-body sidebar-body">
 
-            <!-- Branding -->
             <a href="{{ url_for('dashboard_page') }}" class="brand">
 
                 <span class="brand-icon">
@@ -61,6 +60,16 @@
 
                 </a>
 
+                <a href="{{ url_for('students_page') }}"
+                    class="nav-link {% if page_title == 'Student Records' %}active{% endif %}"
+                    {% if page_title == 'Student Records' %}aria-current="page"{% endif %}>
+
+                        <i class="bi bi-people-fill"></i>
+                        <span>Student Records</span>
+
+                </a>
+
+                
             </nav>
 
             <div class="sidebar-footer">

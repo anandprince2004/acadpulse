@@ -18,3 +18,11 @@ def dashboard_page(request: Request):
         name="dashboard.html",
         context={"page_title": "Dashboard"}
     )
+
+@router.get("/students", response_class=HTMLResponse)
+def students_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="students.html",
+        context={"page_title": "Student Records"}
+    )
