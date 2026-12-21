@@ -2,6 +2,7 @@ from pathlib import Path
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.templating import Jinja2Templates
+from services.classifier import RULES
 
 router = APIRouter(include_in_schema=False)
 
@@ -74,10 +75,22 @@ def reports_page(request: Request):
 
 @router.get("/settings", response_class=HTMLResponse)
 def settings_page(request: Request):
+
+    default_rules = {
+        indicator: {
+            "preferred_threshold": rule["preferred"],
+            "severe_threshold": rule["severe"]
+        }
+        for indicator, rule in RULES.items()
+    }
+
     return templates.TemplateResponse(
         request=request,
         name="settings.html",
-        context={"page_title": "Classification Settings"}
+        context={
+            "page_title": "Classification Settings",
+            "default_rules": default_rules
+        }
     )
 
 @router.get("/simulator", response_class=HTMLResponse)
@@ -87,4 +100,3 @@ def simulator_page(request: Request):
         name="simulator.html",
         context={"page_title": "What-If Analysis"}
     )
-

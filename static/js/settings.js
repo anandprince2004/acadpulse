@@ -120,9 +120,7 @@ async function loadRules() {
     }
 }
 
-async function saveRules(event) {
-
-    event.preventDefault();
+async function persistRules(rules, confirmation, successMessage) {
 
     if (rulesBusy) {
         return;
@@ -137,26 +135,7 @@ async function saveRules(event) {
     errorBox.classList.add("d-none");
     successBox.classList.add("d-none");
 
-    let rules;
-
-    try {
-
-        rules = collectRules();
-
-    } catch (error) {
-
-        errorBox.textContent = error.message;
-        errorBox.classList.remove("d-none");
-
-        return;
-    }
-
-    const confirmed = window.confirm(
-        "Updating classification thresholds will affect all " +
-        "student support assessments. Continue?"
-    );
-
-    if (!confirmed) {
+    if (!window.confirm(confirmation)) {
         return;
     }
 
@@ -179,14 +158,14 @@ async function saveRules(event) {
 
         populateRules(updatedRules);
 
-        successBox.textContent =
-            "Classification settings updated successfully.";
+        successBox.textContent = successMessage;
 
         successBox.classList.remove("d-none");
 
     } catch (error) {
 
         errorBox.textContent = error.message;
+
         errorBox.classList.remove("d-none");
 
     } finally {
@@ -203,6 +182,60 @@ async function saveRules(event) {
     }
 }
 
+async function saveRules(event) {
+
+    event.preventDefault();
+
+    if (rulesBusy) {
+        return;
+    }
+
+    const errorBox = document.getElementById("settings-error");
+    const successBox = document.getElementById("settings-success");
+
+    errorBox.classList.add("d-none");
+    successBox.classList.add("d-none");
+
+    let rules;
+
+    try {
+
+        rules = collectRules();
+
+    } catch (error) {
+
+        errorBox.textContent = error.message;
+
+        errorBox.classList.remove("d-none");
+
+        return;
+    }
+
+    await persistRules(
+        rules,
+        "Updating classification thresholds will affect all " +
+        "student support assessments. Continue?",
+        "Classification settings updated successfully."
+    );
+}
+
+async function resetRules() {
+
+    if (rulesBusy) {
+        return;
+    }
+
+    const form = document.getElementById("settings-form");
+
+    const defaultRules = JSON.parse(form.dataset.defaultRules);
+
+    await persistRules(
+        defaultRules,
+        "Reset all classification thresholds to their original defaults?",
+        "Classification settings reset to default values successfully."
+    );
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("settings-form")
@@ -210,6 +243,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("reload-rules")
         .addEventListener("click", loadRules);
+
+    document.getElementById("reset-rules")
+        .addEventListener("click", resetRules);
 
     loadRules();
 

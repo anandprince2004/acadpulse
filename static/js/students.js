@@ -98,8 +98,7 @@ function renderStudents() {
         badge.className =
             `badge ${AcadPulse.priorityClass(student.support_priority)}`;
 
-        badge.textContent =
-            AcadPulse.priorityLabel(student.support_priority);
+        badge.textContent = student.support_priority;
 
         priorityCell.appendChild(badge);
         row.appendChild(priorityCell);

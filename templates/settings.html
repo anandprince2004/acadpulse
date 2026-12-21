@@ -65,7 +65,8 @@
 
                 </h5>
 
-                <form id="settings-form">
+                <form id="settings-form"
+                        data-default-rules='{{ default_rules | tojson }}'>
 
                     <fieldset id="settings-fields" disabled>
 
@@ -132,14 +133,27 @@
 
                         </p>
 
-                        <button id="save-rules"
-                                class="btn btn-primary"
-                                type="submit">
+                        <div class="d-flex flex-wrap gap-2">
 
-                            <i class="bi bi-check-lg me-1"></i>
-                            Save Settings
+                            <button id="save-rules"
+                                    class="btn btn-primary"
+                                    type="submit">
 
-                        </button>
+                                <i class="bi bi-check-lg me-1"></i>
+                                Save Settings
+
+                            </button>
+
+                            <button id="reset-rules"
+                                    class="btn btn-outline-secondary"
+                                    type="button">
+
+                                <i class="bi bi-arrow-counterclockwise me-1"></i>
+                                Reset
+
+                            </button>
+
+                        </div>
 
                     </fieldset>
 
@@ -237,52 +251,10 @@
 
                 </ul>
 
-                <h6>Original Default Thresholds</h6>
-
-                <div class="table-responsive">
-
-                    <table class="table table-sm small align-middle">
-
-                        <thead class="table-light">
-
-                            <tr>
-                                <th>Indicator</th>
-                                <th>Preferred</th>
-                                <th>Severe</th>
-                            </tr>
-
-                        </thead>
-
-                        <tbody>
-
-                            <tr>
-                                <td>Attendance</td>
-                                <td>75%</td>
-                                <td>60%</td>
-                            </tr>
-
-                            <tr>
-                                <td>Examination</td>
-                                <td>60%</td>
-                                <td>40%</td>
-                            </tr>
-
-                            <tr>
-                                <td>Assignments</td>
-                                <td>80%</td>
-                                <td>50%</td>
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-                <p class="small text-secondary mb-0">
-
-                    Default thresholds are prototype assumptions,
-                    not official institutional criteria.
+                <p class="form-text mb-3">
+                    
+                    Thresholds are prototype assumptions, not official
+                    institutional criteria.
 
                 </p>
 
