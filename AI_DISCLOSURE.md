@@ -24,16 +24,33 @@ ChatGPT was used to assist with:
 - Synthetic sample dataset generation.
 - Automated test case development.
 - Technical documentation.
+- Frontend UI/UX design and implementation planning.
+- HTML, CSS, JavaScript and Jinja2 code generation.
+- Bootstrap and Chart.js integration.
+- Frontend-backend API integration.
+- Responsive layout and accessibility improvements.
+- Frontend debugging and manual testing guidance.
+- Technical documentation and presentation preparation guidance.
 
 ## Human Contribution
 
-The backend developer reviewed, implemented, executed,
-tested and committed the AI-assisted source code during
-the hackathon development period.
+Both developers reviewed, implemented, executed, tested
+and committed their respective AI-assisted source code
+during the hackathon development period.
 
-AI suggestions and generated code were reviewed against
-the project requirements and verified through manual
-and automated testing.
+Anand Mohan Shenoy was responsible for backend development,
+database management, classification logic, analytics,
+REST APIs and automated testing.
+
+Prince Abraham Nadar was responsible for frontend development,
+UI/UX design, visualizations, API integration, responsiveness
+and manual frontend testing.
+
+AI-generated suggestions were reviewed against the project
+requirements and verified through manual and automated testing.
+
+Both developers are responsible for understanding and explaining
+their implementation decisions and AI-assisted code.
 
 ## Runtime AI Usage
 
