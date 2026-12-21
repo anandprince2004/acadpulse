@@ -42,7 +42,7 @@ function renderStudents() {
         const row = document.createElement("tr");
         const cell = document.createElement("td");
 
-        cell.colSpan = 6;
+        cell.colSpan = 7;
         cell.className = "text-center text-secondary py-5";
 
         cell.textContent = students.length === 0
@@ -104,6 +104,35 @@ function renderStudents() {
         priorityCell.appendChild(badge);
         row.appendChild(priorityCell);
 
+        const actionsCell = document.createElement("td");
+
+        const actions = document.createElement("div");
+        actions.className = "d-flex gap-2";
+
+        const editButton = document.createElement("button");
+
+        editButton.type = "button";
+        editButton.className = "btn btn-sm btn-outline-primary";
+        editButton.textContent = "Edit";
+
+        editButton.addEventListener("click", () => {
+            openEditStudent(student);
+        });
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+        deleteButton.className = "btn btn-sm btn-outline-danger";
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", () => {
+            deleteStudent(student.student_id, deleteButton);
+        });
+
+        actions.append(editButton, deleteButton);
+        actionsCell.appendChild(actions);
+        row.appendChild(actionsCell);
+
         tableBody.appendChild(row);
     });
 }
@@ -146,12 +175,69 @@ async function loadStudents() {
 }
 
 let addingStudent = false;
+let editingStudentId = null;
+let deletingStudent = false;
 
-async function addStudent(event) {
+function openEditStudent(student) {
+
+    editingStudentId = student.student_id;
+
+    document.getElementById("add-student-title").textContent =
+        "Edit Student";
+
+    const idInput = document.getElementById("new-student-id");
+
+    idInput.value = student.student_id;
+    idInput.readOnly = true;
+
+    document.getElementById("new-attendance").value =
+        student.attendance_percentage;
+
+    document.getElementById("new-marks").value =
+        student.examination_marks;
+
+    document.getElementById("new-assignments").value =
+        student.assignment_completion;
+
+    document.getElementById("save-student").textContent =
+        "Update Student";
+
+    document.getElementById("add-student-error")
+        .classList.add("d-none");
+
+    const modal = bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("add-student-modal")
+    );
+
+    modal.show();
+}
+
+function resetStudentForm() {
+
+    editingStudentId = null;
+
+    document.getElementById("add-student-form").reset();
+
+    document.getElementById("new-student-id").readOnly = false;
+
+    document.getElementById("add-student-title").textContent =
+        "Add Student";
+
+    document.getElementById("save-student").textContent =
+        "Save Student";
+
+    document.getElementById("add-student-error")
+        .classList.add("d-none");
+}
+
+async function saveStudent(event) {
 
     event.preventDefault();
 
-    const form = document.getElementById("add-student-form");
+    if (addingStudent) {
+        return;
+    }
+
     const errorBox = document.getElementById("add-student-error");
     const successBox = document.getElementById("students-success");
     const saveButton = document.getElementById("save-student");
@@ -163,10 +249,14 @@ async function addStudent(event) {
     errorBox.classList.add("d-none");
     successBox.classList.add("d-none");
 
-    const payload = {
+    const isEditing = editingStudentId !== null;
 
-        student_id: document.getElementById("new-student-id")
-            .value.trim().toUpperCase(),
+    const studentId = isEditing
+        ? editingStudentId
+        : document.getElementById("new-student-id")
+            .value.trim().toUpperCase();
+
+    const payload = {
 
         attendance_percentage:
             document.getElementById("new-attendance").valueAsNumber,
@@ -179,7 +269,7 @@ async function addStudent(event) {
 
     };
 
-    if (!/^[A-Z0-9_-]{1,30}$/.test(payload.student_id)) {
+    if (!/^[A-Z0-9_-]{1,30}$/.test(studentId)) {
 
         errorBox.textContent = "Invalid student ID.";
         errorBox.classList.remove("d-none");
@@ -187,11 +277,7 @@ async function addStudent(event) {
         return;
     }
 
-    const indicators = [
-        payload.attendance_percentage,
-        payload.examination_marks,
-        payload.assignment_completion
-    ];
+    const indicators = Object.values(payload);
 
     if (indicators.some(value =>
         !Number.isFinite(value) || value < 0 || value > 100
@@ -205,27 +291,39 @@ async function addStudent(event) {
         return;
     }
 
+    if (!isEditing) {
+        payload.student_id = studentId;
+    }
+
+    const endpoint = isEditing
+        ? `/api/students/${encodeURIComponent(studentId)}`
+        : "/api/students";
+
     addingStudent = true;
     saveButton.disabled = true;
     saveButton.textContent = "Saving...";
 
     try {
 
-        const student = await AcadPulse.apiRequest("/api/students", {
-            method: "POST",
+        const student = await AcadPulse.apiRequest(endpoint, {
+
+            method: isEditing ? "PUT" : "POST",
             body: payload
+
         });
 
         addingStudent = false;
 
         modal.hide();
-        form.reset();
 
         document.getElementById("student-search").value = "";
         document.getElementById("priority-filter").value = "All";
 
-        successBox.textContent =
-            `Student ${student.student_id} added successfully.`;
+        successBox.textContent = isEditing
+
+            ? `Student ${student.student_id} updated successfully.`
+
+            : `Student ${student.student_id} added successfully.`;
 
         successBox.classList.remove("d-none");
 
@@ -240,7 +338,72 @@ async function addStudent(event) {
 
         addingStudent = false;
         saveButton.disabled = false;
-        saveButton.textContent = "Save Student";
+
+        saveButton.textContent = editingStudentId !== null
+            ? "Update Student"
+            : "Save Student";
+
+    }
+}
+
+async function deleteStudent(studentId, button) {
+
+    if (deletingStudent) {
+        return;
+    }
+
+    const confirmed = window.confirm(
+
+        `Are you sure you want to delete student ${studentId}?\n\n` +
+
+        "All associated mentoring records will also be permanently deleted.\n\n" +
+
+        "This action cannot be undone."
+
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    const errorBox = document.getElementById("students-error");
+    const successBox = document.getElementById("students-success");
+
+    errorBox.classList.add("d-none");
+    successBox.classList.add("d-none");
+
+    deletingStudent = true;
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    try {
+
+        await AcadPulse.apiRequest(
+            `/api/students/${encodeURIComponent(studentId)}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        successBox.textContent =
+            `Student ${studentId} deleted successfully.`;
+
+        successBox.classList.remove("d-none");
+
+        await loadStudents();
+
+    } catch (error) {
+
+        errorBox.textContent =
+            `Unable to delete student: ${error.message}`;
+
+        errorBox.classList.remove("d-none");
+
+    } finally {
+
+        deletingStudent = false;
+        button.disabled = false;
+        button.textContent = "Delete";
 
     }
 }
@@ -257,7 +420,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .addEventListener("click", loadStudents);
 
     document.getElementById("add-student-form")
-        .addEventListener("submit", addStudent);
+        .addEventListener("submit", saveStudent);
 
     const modal = document.getElementById("add-student-modal");
 
@@ -269,14 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    modal.addEventListener("hidden.bs.modal", () => {
-
-        document.getElementById("add-student-form").reset();
-
-        document.getElementById("add-student-error")
-            .classList.add("d-none");
-
-    });
+    modal.addEventListener("hidden.bs.modal", resetStudentForm);
 
     loadStudents();
 });
