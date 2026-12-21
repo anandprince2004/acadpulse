@@ -4,11 +4,13 @@ let priorityChart = null;
 let averagesChart = null;
 let concernsChart = null;
 
+const theme = getComputedStyle(document.documentElement);
+
 const colors = {
-    primary: "#176B79",
-    low: "#198754",
-    moderate: "#D97706",
-    high: "#DC3545"
+    primary: theme.getPropertyValue("--primary").trim(),
+    low: theme.getPropertyValue("--priority-low").trim(),
+    moderate: theme.getPropertyValue("--priority-moderate").trim(),
+    high: theme.getPropertyValue("--priority-high").trim()
 };
 
 function updateSummaryCards(data) {

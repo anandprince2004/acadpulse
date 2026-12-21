@@ -7,7 +7,7 @@
     --border: #DEE5EC;
 
     --priority-low: #198754;
-    --priority-moderate: #D97706;
+    --priority-moderate: #B45309;
     --priority-high: #DC3545;
 
     --sidebar-width: 250px;
@@ -271,7 +271,7 @@ button:focus-visible {
 :root {
     --bs-primary: var(--primary);
     --bs-primary-rgb: 23, 107, 121;
-    --bs-warning-rgb: 217, 119, 6;
+    --bs-warning-rgb: 180, 83, 9;
 }
 
 .btn-primary {
@@ -478,12 +478,10 @@ textarea.form-control {
     font-weight: 600;
 }
 
-#students-table-body .badge.text-bg-warning {
-    background-color: #B45309 !important;
+.badge.text-bg-warning {
+    background-color: var(--priority-moderate) !important;
     color: #FFFFFF !important;
 }
-
-/* Page heading and mobile header refinements */
 
 .page-heading h1 {
     font-size: clamp(23px, 1.15rem + 0.65vw, 30px);

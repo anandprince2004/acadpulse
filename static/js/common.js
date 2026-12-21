@@ -89,17 +89,50 @@ const AcadPulse = {
         return `${value.toFixed(decimals)}%`;
     },
 
+    formatTimestamp(timestamp) {
+
+        if (typeof timestamp !== "string" || !timestamp.trim()) {
+            return "—";
+        }
+
+        const date = new Date(
+            timestamp.trim().replace(" ", "T") + "Z"
+        );
+
+        if (Number.isNaN(date.getTime())) {
+            return "—";
+        }
+
+        const formattedDate = new Intl.DateTimeFormat("en-IN", {
+
+            timeZone: "Asia/Kolkata",
+
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+
+            hourCycle: "h23"
+
+        }).format(date);
+
+        return `${formattedDate} IST`;
+    },
+
     priorityLabel(priority) {
 
         const labels = {
-            Low: "Low Support Priority",
-            Moderate: "Moderate Support Priority",
-            High: "High Support Priority"
+            Low: "Low",
+            Moderate: "Moderate",
+            High: "High"
         };
 
         return Object.hasOwn(labels, priority)
             ? labels[priority]
-            : "Unknown Priority";
+            : "Unknown";
     },
 
     priorityClass(priority) {

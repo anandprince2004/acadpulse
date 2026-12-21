@@ -3,39 +3,6 @@
 let editingMentoringId = null;
 let mentoringBusy = false;
 
-function formatMentoringTimestamp(timestamp) {
-
-    if (!timestamp) {
-        return "—";
-    }
-
-    const date = new Date(
-        timestamp.replace(" ", "T") + "Z"
-    );
-
-    if (Number.isNaN(date.getTime())) {
-        return "—";
-    }
-
-    const formattedDate = new Intl.DateTimeFormat("en-IN", {
-
-        timeZone: "Asia/Kolkata",
-
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-
-        hour12: true
-
-    }).format(date);
-
-    return `${formattedDate} IST`;
-}
-
 function getMentoringEndpoint() {
 
     const studentId = document.getElementById("details-content")
@@ -171,11 +138,11 @@ function renderMentoringRecords(data) {
 
         const created = document.createElement("div");
 
-        created.textContent = `Created: ${formatMentoringTimestamp(record.created_at)}`;
+        created.textContent = `Created: ${AcadPulse.formatTimestamp(record.created_at)}`;
 
         const updated = document.createElement("div");
 
-        updated.textContent = `Updated: ${formatMentoringTimestamp(record.updated_at)}`;
+        updated.textContent = `Updated: ${AcadPulse.formatTimestamp(record.updated_at)}`;
 
         timestamps.append(created, updated);
 
