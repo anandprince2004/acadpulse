@@ -199,11 +199,15 @@
 
     </div>
 
+    {% include "partials/mentoring.html" %}
+
 </div>
 
 {% endblock %}
 {% block extra_js %}
 
 <script src="{{ url_for('static', path='js/student_details.js') }}"></script>
+
+<script src="{{ url_for('static', path='js/mentoring.js') }}"></script>
 
 {% endblock %}
