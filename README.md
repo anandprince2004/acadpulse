@@ -1,264 +1,97 @@
-# AcadPulse
-## Student Academic Support and Performance Analysis System
+# 🎓 AcadPulse - Student Academic Support and Performance Analysis System
 
-**Turning Academic Insights into Timely Support.**
+AcadPulse helps faculty decide which students to check in with first. It brings attendance, exam marks and assignment completion into one dashboard, explains each support priority and keeps a record of mentoring follow-ups.
 
-Team StackStorm completed this prototype for Problem Statement 4
-at the INNOVI 2026 Hackathon.
+## 📖 Overview
 
-Use synthetic or anonymized records only. The application runs locally
-and does not require a login. Faculty make all academic decisions.
+A student who scores 85% in exams might still attend fewer than 60% of classes. If a faculty member looks only at marks, they could miss a reason to reach out.
 
-## Team Members
+AcadPulse checks all three indicators against configurable thresholds. Faculty can see which values raised concerns, explore possible changes and decide what support to offer. The same Python rules drive the dashboard, reports and what-if analysis.
 
-| Name | Responsibility |
-|---|---|
-| Anand Mohan Shenoy | Backend and Analytics Lead |
-| Prince Abraham Nadar | Frontend and UI/UX Lead |
+> **Local use only.** AcadPulse has no authentication or access controls. Keep it on your own computer and use synthetic or anonymized data, including in mentoring notes.
 
-## Overview
+## ✨ Key Features
 
-AcadPulse is an explainable, rule-based academic decision-support
-system designed to help faculty identify students who may benefit
-from additional academic support.
+* **Student records** — Add or edit individual records, search by student ID and filter by support priority.
+* **CSV import** — Validate the entire file before saving. An invalid row or duplicate ID stops the import and leaves existing records intact.
+* **Academic dashboard** — Compare class averages, support priorities and the number of students with concerns in each area.
+* **Explainable scoring** — Review the thresholds, individual scores and reasons behind each Low, Moderate or High priority.
+* **What-if analysis** — Try different percentages without changing a saved record.
+* **Mentoring and reports** — Review suggested actions, track follow-ups and download a CSV report of academic results.
 
-The system analyzes attendance, examination marks and assignment
-completion to generate support-priority classifications,
-explanations and academic support recommendations.
+## 🛠️ Technologies
 
-## Features
+* **Frontend** — HTML, CSS, JavaScript, Jinja2, Bootstrap 5 and Bootstrap Icons
+* **Visualization** — Chart.js
+* **Backend** — Python, FastAPI, Uvicorn and Pydantic
+* **CSV processing and storage** — pandas and SQLite via Python’s `sqlite3` module
+* **Testing** — pytest and httpx2
 
-### Core Features
+## 📝 Prerequisites
 
-- Academic analytics dashboard.
-- Manual student data entry.
-- CSV upload and validation.
-- Student records management.
-- Search and support-priority filtering.
-- Explainable rule-based classification.
-- Individual student performance analysis.
-- Interactive academic visualizations.
+Install Git and Python. The team used Python 3.13.7 during development. SQLite comes with standard Python installations. No separate database server or API key is required.
 
-### Additional Features
+## 🚀 Getting Started
 
-- Academic support recommendations.
-- Student mentoring records management.
-- Downloadable CSV reports.
-- Configurable classification thresholds.
-- What-if academic analysis.
-- Persistent SQLite storage.
-- Responsive and offline-capable frontend.
-
-## Technology Stack
-
-### Backend
-
-- Python
-- FastAPI
-- Uvicorn
-- Pydantic
-- Pandas
-- SQLite and sqlite3
-- Pytest and httpx2
-
-### Frontend
-
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap 5
-- Bootstrap Icons
-- Jinja2
-- Chart.js
-- JavaScript Fetch API
-
-### Development Tools
-
-- Visual Studio Code
-- Git and GitHub
-- ChatGPT
-
-## System Architecture
-
-AcadPulse uses FastAPI to serve Jinja2 templates, static
-frontend assets and REST API endpoints.
-
-The frontend communicates with the backend using the
-JavaScript Fetch API. The backend performs validation,
-classification, analytics and database operations.
-
-Classification logic is not duplicated in JavaScript.
-
-## Installation
-
-Clone the repository:
+Clone the repository and create a virtual environment. Use `python3` if that is how your system launches Python 3.
 
 ```bash
 git clone https://github.com/anandprince2004/acadpulse.git
 cd acadpulse
-```
-
-Create a Python virtual environment:
-
-```bash
 python -m venv .venv
 ```
 
-Activate the virtual environment on Windows PowerShell:
+Activate the environment in **Windows PowerShell**.
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+On **macOS or Linux**, use the following command in Bash or Zsh.
+
+```bash
+source .venv/bin/activate
+```
+
+Install the dependencies and start the local server.
 
 ```bash
 python -m pip install -r requirements.txt
-```
-
-For the exact package versions recorded during development, use
-`python -m pip install -r requirements-lock.txt` instead.
-
-## Running the Application
-
-```bash
 python -m uvicorn main:app
 ```
 
-Open the application in a web browser:
+Open the [dashboard](http://127.0.0.1:8000/). On first launch, AcadPulse creates `data/acadpulse.db`. Student records, mentoring history and thresholds persist across restarts.
 
-http://127.0.0.1:8000/
+For the versions used during development, substitute [requirements-lock.txt](requirements-lock.txt) for `requirements.txt` in the install command. The main interface works offline after installation. The interactive API documentation may need internet access to load its assets.
 
-API documentation:
+## 📊 Try the Sample Dataset
 
-http://127.0.0.1:8000/docs
+1. Start with an empty student list and the default thresholds. Open [Data Import](http://127.0.0.1:8000/import), select [sample_students.csv](data/sample_students.csv) and click **Import Students**.
+2. Check the dashboard against the results below.
+3. In [Student Records](http://127.0.0.1:8000/students), compare **STU009** and **STU010**. Both score 2 out of 6. STU009 has one severe attendance concern (Moderate priority). STU010 falls short in both attendance and exams (High priority).
+4. In [What-If Analysis](http://127.0.0.1:8000/simulator), load **STU010** and raise exam marks from 55% to 60%. Run the simulation. Only attendance still raises a concern, so the simulated priority drops to Moderate. The saved record stays High.
 
-Backend health check:
+| Students | Low | Moderate | High |
+|---:|---:|---:|---:|
+| 10 | 3 | 4 | 3 |
 
-http://127.0.0.1:8000/api/health
+The class averages are **74.4% attendance**, **63.5% exam marks** and **79.2% assignment completion**.
 
-The SQLite database is initialized automatically when
-the application starts.
+For your own synthetic records, use the [blank CSV template](data/student_template.csv). Each UTF-8 file can contain up to 1,000 data rows and must fit within 2 MiB. See the [import rules](docs/API_CONTRACT.md#csv-import) for field names and validation errors.
 
-Application data is stored locally in `data/acadpulse.db`.
+## 🧪 Testing and Documentation
 
-The database is created automatically if it does not exist.
-Student records, classification thresholds and mentoring
-records persist between application restarts.
-
-The runtime database file is excluded from Git version control.
-
-## Application Pages
-
-| Page | Route |
-|---|---|
-| Dashboard | `/` |
-| Student Records | `/students` |
-| Individual Student Analysis | `/students/{student_id}` |
-| Data Import | `/import` |
-| Reports | `/reports` |
-| What-If Analysis | `/simulator` |
-| Classification Settings | `/settings` |
-
-Mentoring records are managed within the Individual
-Student Analysis page.
-
-## Sample Dataset
-
-Synthetic student records are provided in:
-
-`data/sample_students.csv`
-
-A blank CSV template is provided in:
-
-`data/student_template.csv`
-
-To load the original sample data into an empty database:
-
-1. Open the Data Import page.
-2. Select `data/sample_students.csv` or download the sample dataset
-   from the page and select the downloaded file.
-3. Click **Import Students**.
-4. Open the **Dashboard** to review the results.
-
-Each upload accepts up to 1,000 data rows in a UTF-8 CSV file of at
-most 2 MiB. See the [CSV import contract](docs/API_CONTRACT.md#csv-import)
-for the required columns and validation errors.
-
-Existing student records are not overwritten during import.
-CSV imports are atomic: if any record is invalid or contains
-a duplicate student identifier, the entire import is rejected.
-
-## Expected Sample Dashboard Results
-
-Using the original dataset and default classification thresholds:
-
-| Indicator | Expected Result |
-|---|---:|
-| Total Students | 10 |
-| Low Support Priority | 3 |
-| Moderate Support Priority | 4 |
-| High Support Priority | 3 |
-| Average Attendance | 74.40% |
-| Average Examination Marks | 63.50% |
-| Average Assignment Completion | 79.20% |
-
-The expected results assume that the database contains only
-the original ten sample student records and that the default
-classification thresholds are active.
-
-The dashboard displays percentage values rounded to one
-decimal place.
-
-## Offline Support
-
-Bootstrap, Bootstrap Icons and Chart.js are hosted locally
-inside the `static/vendor` directory.
-
-Once Python dependencies have been installed, the application
-does not require internet access or external paid services
-for its core functionality.
-
-The core application interface uses locally hosted frontend
-dependencies. The automatically generated Swagger UI
-documentation may require internet access for its default
-frontend assets.
-
-## Testing
-
-Run the complete backend test suite:
+Run the backend tests from the repository root with the virtual environment active.
 
 ```bash
 python -m pytest -v
 ```
 
-The backend test suite contains 98 automated tests covering
-database operations, validation, classification,
-recommendations and API functionality.
+* [Classification rules](docs/CLASSIFICATION_RULES.md) — Default thresholds, worked examples and limitations
+* [API contract](docs/API_CONTRACT.md) — Endpoints, request bodies, responses and errors
+* [Interactive API](http://127.0.0.1:8000/docs) and [health check](http://127.0.0.1:8000/api/health) — Available while the server is running
+* [Development and AI disclosure](AI_DISCLOSURE.md) — How the team used and reviewed AI assistance
 
-Frontend functionality is verified through manual workflow,
-responsiveness, offline and browser console testing.
+## 👥 Contributors
 
-## Technical Documentation
-
-- [API Contract](docs/API_CONTRACT.md)
-- [Classification Rules](docs/CLASSIFICATION_RULES.md)
-- [Team Contributions](docs/CONTRIBUTIONS.md)
-- [AI Usage Disclosure](AI_DISCLOSURE.md)
-
-## Limitations
-
-- AcadPulse is a local academic decision-support prototype.
-- Classification thresholds are configurable prototype assumptions.
-- What-if analysis is rule-based and does not predict future performance.
-- Only synthetic or anonymized student data should be used.
-- The prototype does not implement authentication or access control.
-- The application is intended for local demonstration, not public deployment.
-- Final academic decisions remain with faculty.
-
-## Project Status
-
-The team completed the frontend, backend and end-to-end integration
-checks. All 98 automated backend tests passed in the team's final run.
-The team also prepared application screenshots, a backup demonstration
-video and the presentation for judging.
+[Anand Mohan Shenoy and Prince Abraham Nadar](docs/CONTRIBUTIONS.md) built AcadPulse as Team StackStorm at INNOVI 2026. Anand led backend development and analytics. Prince led frontend development and UI/UX.

@@ -1,12 +1,8 @@
 # AcadPulse Classification Rules
 
-## Overview
+The [classifier](../services/classifier.py) answers two questions for each student. How far does each indicator fall below its target? How many indicators raise concerns? Faculty use the resulting priority to decide whom to contact first.
 
-AcadPulse is an explainable rule-based academic decision-support
-system. It identifies academic indicators that may warrant
-additional faculty review.
-
-It does not make automatic academic decisions.
+A higher score means greater concern. A score of 6 out of 6 means that all three indicators fall below their severe thresholds.
 
 ## Default Thresholds
 
@@ -36,13 +32,7 @@ than assigned a support score.
 
 ## Overall Support Score
 
-Total Score = Attendance Score + Examination Score
-              + Assignment Score
-
-Possible total score: 0–6.
-
-Concern Count is the number of indicators with a score
-greater than zero.
+The **support score** adds the three indicator scores and ranges from 0 to 6. The **concern count** counts indicators scoring 1 or 2 and ranges from 0 to 3. A single severe indicator contributes two points but counts as one concern.
 
 ## Classification Logic
 
@@ -75,6 +65,10 @@ percentage columns.
 STU009 and STU010 both score 2. Only attendance raises a concern for
 STU009. For STU010, both attendance and exam marks raise concerns.
 
+### Try a what-if scenario
+
+Load STU010 in **What-If Analysis** and keep attendance at 70% and assignment completion at 85%. Raise exam marks from 55% to 60%. At exactly 60%, the exam score becomes 0. Attendance contributes the remaining point, so the simulated priority becomes Moderate. The original record stays unchanged.
+
 ## Explainability
 
 Every analyzed record contains:
@@ -89,8 +83,7 @@ Every analyzed record contains:
 
 ## Configurability
 
-Faculty can modify classification thresholds without
-changing the source code.
+Faculty can change the thresholds in **Settings**. A saved change applies across student analysis, dashboard summaries, reports and simulations. It leaves the recorded percentages intact. See the [rules API](API_CONTRACT.md#configurable-classification-rules) for the request format.
 
 Thresholds are persisted in SQLite. Classification
 results are generated dynamically using current rules.

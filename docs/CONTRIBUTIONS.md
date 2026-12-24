@@ -1,62 +1,27 @@
-# Team StackStorm - Individual Contributions
+# AcadPulse Contributors
 
 ## Anand Mohan Shenoy
 
-Role: Backend and Analytics Lead
+**Backend and Analytics Lead**
 
-Completed contributions:
-
-- FastAPI application initialization.
-- SQLite database design and management.
-- Student CRUD operations.
-- Pydantic validation schemas.
-- Explainable rule-based classification engine.
-- Academic support recommendation engine.
-- Student management REST APIs.
-- Mentoring records database management and REST APIs.
-- CSV validation and bulk data import.
-- Dashboard analytics API.
-- CSV report generation.
-- Configurable classification thresholds.
-- What-if academic analysis.
-- Backend automated testing.
-- API and classification documentation.
+* Designed the SQLite schema and implemented data access for students, classification settings and mentoring records.
+* Built the [FastAPI application](../main.py), [validation schemas](../schemas.py) and [REST endpoints](API_CONTRACT.md).
+* Implemented [classification](../services/classifier.py), [support recommendations](../services/recommendations.py), dashboard analytics and what-if analysis.
+* Developed CSV validation, bulk imports and report generation.
+* Wrote [automated backend tests](../tests/) and documented the API and scoring rules.
 
 ## Prince Abraham Nadar
 
-Role: Frontend and UI/UX Lead
+**Frontend and UI/UX Lead**
 
-Completed contributions:
+* Designed the visual identity, responsive layout and navigation using [Jinja2 templates](../templates/), CSS and Bootstrap.
+* Built the dashboard and Chart.js visualizations, student search and filtering, record forms and individual analysis views.
+* Connected the interface to the API through [shared JavaScript utilities](../static/js/common.js) and handled loading, empty, success and error states.
+* Implemented the import, report, mentoring, settings and simulation interfaces.
+* Integrated local frontend assets, refined accessibility, documented the interface and tested responsive and offline behaviour.
 
-- Jinja2 template initialization and page routing.
-- Application layout, navigation and visual identity.
-- Locally hosted frontend dependency integration.
-- Responsive HTML5 and CSS3 interface development.
-- Bootstrap and Bootstrap Icons integration.
-- Shared JavaScript API communication utilities.
-- Academic analytics dashboard and Chart.js visualizations.
-- Student records management, search and filtering.
-- Manual student creation, editing and deletion interfaces.
-- CSV data import and validation error interface.
-- Individual student performance analysis.
-- Classification explanation and support recommendation interfaces.
-- Academic CSV report download interface.
-- Configurable classification settings interface.
-- What-if academic analysis simulator.
-- Student mentoring records management interface.
-- Frontend-backend REST API integration.
-- Loading, empty, success and error state handling.
-- Responsive layout and accessibility refinements.
-- Manual frontend, integration and offline testing.
-- Frontend documentation.
+## Shared Work
 
-## Joint Work
+Both developers selected the architecture, integrated the frontend and backend, and verified the workflow from data entry through analysis and reporting. They also prepared the documentation, screenshots, presentation and recorded demonstration.
 
-- Analyzed the requirements and selected the architecture and technology stack.
-- Integrated the frontend and backend and verified the end-to-end workflow.
-- Prepared the project documentation and application screenshots.
-- Prepared the PowerPoint presentation and backup demonstration video.
-- Prepared the live demonstration and answers to likely judging questions.
-
-See the [AI usage disclosure](../AI_DISCLOSURE.md) for details of
-ChatGPT's assistance and the team's review process.
+See the [project overview](../README.md) and [AI assistance disclosure](../AI_DISCLOSURE.md).

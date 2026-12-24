@@ -1,13 +1,20 @@
 # AcadPulse API Contract
 
-Version: 1.0.0
+AcadPulse API v1.0.0 runs at `http://127.0.0.1:8000` by default. Follow the [setup instructions](../README.md) to start the server, then open the [interactive documentation](http://127.0.0.1:8000/docs).
 
-Base URL: http://127.0.0.1:8000
+The browser uses relative paths. The API has no authentication. Keep it on localhost and use synthetic or anonymized records only.
 
-Interactive API documentation: /docs
+## Try a Request Without Saving Data
 
-The frontend uses relative API paths. The local prototype has no
-authentication. Use only synthetic or anonymized records.
+Run this example in Bash or Zsh with the server running. In the interactive documentation, you can also paste the JSON body into `POST /api/analyze`.
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/analyze \
+  -H 'Content-Type: application/json' \
+  -d '{"student_id":"STU010","attendance_percentage":70,"examination_marks":55,"assignment_completion":85}'
+```
+
+With the [default thresholds](CLASSIFICATION_RULES.md#default-thresholds), the response includes `support_score` of 2, `concern_count` of 2 and `support_priority` of `"High"`. Changing `examination_marks` to 60 leaves one concern and returns `"Moderate"`. Neither request creates or updates a student.
 
 ## Available Endpoints
 
@@ -128,9 +135,11 @@ Content-Type: multipart/form-data
 
 File field: file
 
-Required CSV columns:
+Use the [blank template](../data/student_template.csv) or the [sample dataset](../data/sample_students.csv). Both use the following header.
 
+```csv
 student_id,attendance_percentage,examination_marks,assignment_completion
+```
 
 - Maximum file size: 2 MiB (HTTP 413 if exceeded).
 - Maximum data rows: 1,000, excluding the header (HTTP 422 if exceeded).
