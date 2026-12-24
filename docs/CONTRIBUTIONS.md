@@ -2,6 +2,8 @@
 
 ## Anand Mohan Shenoy
 
+[@anandshenoy29](https://github.com/anandshenoy29)
+
 **Backend and Analytics Lead**
 
 * Designed the SQLite schema and implemented data access for students, classification settings and mentoring records.
@@ -11,6 +13,8 @@
 * Wrote [automated backend tests](../tests/) and documented the API and scoring rules.
 
 ## Prince Abraham Nadar
+
+[@princenadar02](https://github.com/princenadar02)
 
 **Frontend and UI/UX Lead**
 
