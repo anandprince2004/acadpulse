@@ -95,3 +95,13 @@ python -m pytest -v
 ## 👥 Contributors
 
 [Anand Mohan Shenoy and Prince Abraham Nadar](docs/CONTRIBUTIONS.md) built AcadPulse as Team StackStorm at INNOVI 2026. Anand led backend development and analytics. Prince led frontend development and UI/UX.
+
+## 🎥 Project Demonstration
+
+Click to watch the demo!
+
+<div align="center">
+  <a href="https://drive.google.com/file/d/1Q3oBIfNN1soJoybdMbObPXBiTCbuC8bV/view?usp=drive_link">
+    <img src="assets/demo.png" alt="Watch the AcadPulse project demonstration" width="100%">
+  </a>
+</div>
