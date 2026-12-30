@@ -1,16 +1,40 @@
-# 🎓 AcadPulse - Student Academic Support and Performance Analysis System
+<p align="center">
+  <img src="acadpulse.png" width="76" alt="AcadPulse logo">
+</p>
+
+<h1 align="center">AcadPulse</h1>
+
+<p align="center"><strong>Student Academic Support and Performance Analysis System</strong></p>
+
+<p align="center">
+  <a href="https://drive.google.com/file/d/1Q3oBIfNN1soJoybdMbObPXBiTCbuC8bV/view?usp=drive_link"><strong>Watch the demo</strong></a> &nbsp; · &nbsp;
+  <a href="#how-it-works">How it works</a> &nbsp; · &nbsp;
+  <a href="#getting-started">Getting started</a> &nbsp; · &nbsp;
+  <a href="#resources">Resources</a>
+</p>
 
 AcadPulse helps faculty decide which students to check in with first. It brings attendance, exam marks and assignment completion into one dashboard, explains each support priority and keeps a record of mentoring follow-ups.
 
-## 📖 Overview
+<p align="center">
+  <a href="https://drive.google.com/file/d/1Q3oBIfNN1soJoybdMbObPXBiTCbuC8bV/view?usp=drive_link">
+    <img src="assets/demo.png" alt="Click to Watch" width="100%">
+  </a>
+</p>
 
-A student who scores 85% in exams might still attend fewer than 60% of classes. If a faculty member looks only at marks, they could miss a reason to reach out.
+## How It Works
 
-AcadPulse checks all three indicators against configurable thresholds. Faculty can see which values raised concerns, explore possible changes and decide what support to offer. The same Python rules drive the dashboard, reports and what-if analysis.
+Two students can have the same support score and different priorities. These examples use the [sample dataset](data/sample_students.csv) and default thresholds.
+
+| Student | Indicators raising concern | Score | Priority |
+|---|---|---|---|
+| STU009 | Attendance of 59.99% | 2/6 | Moderate |
+| STU010 | Attendance of 70% and exam marks of 55% | 2/6 | High |
+
+One severe concern contributes two points. Two separate concerns also contribute two points here, but trigger High priority. Faculty decide how to follow up.
 
 > **Local use only.** AcadPulse has no authentication or access controls. Keep it on your own computer and use synthetic or anonymized data, including in mentoring notes.
 
-## ✨ Key Features
+## Key Features
 
 * **Student records** — Add or edit individual records, search by student ID and filter by support priority.
 * **CSV import** — Validate the entire file before saving. An invalid row or duplicate ID stops the import and leaves existing records intact.
@@ -19,19 +43,23 @@ AcadPulse checks all three indicators against configurable thresholds. Faculty c
 * **What-if analysis** — Try different percentages without changing a saved record.
 * **Mentoring and reports** — Review suggested actions, track follow-ups and download a CSV report of academic results.
 
-## 🛠️ Technologies
+## Technologies
 
-* **Frontend** — HTML, CSS, JavaScript, Jinja2, Bootstrap 5 and Bootstrap Icons
-* **Visualization** — Chart.js
-* **Backend** — Python, FastAPI, Uvicorn and Pydantic
-* **CSV processing and storage** — pandas and SQLite via Python’s `sqlite3` module
-* **Testing** — pytest and httpx2
+| Area | Tools |
+|---|---|
+| Frontend | HTML, CSS, JavaScript, Jinja2, Bootstrap 5 and Bootstrap Icons |
+| Visualization | Chart.js |
+| API | Python, FastAPI, Uvicorn and Pydantic |
+| Import and storage | pandas and SQLite |
+| Testing | pytest and httpx2 |
 
-## 📝 Prerequisites
+## Getting Started
+
+### Prerequisites
 
 Install Git and Python. The team used Python 3.13.7 during development. SQLite comes with standard Python installations. No separate database server or API key is required.
 
-## 🚀 Getting Started
+### Installation
 
 Clone the repository and create a virtual environment. Use `python3` if that is how your system launches Python 3.
 
@@ -53,10 +81,15 @@ On **macOS or Linux**, use the following command in Bash or Zsh.
 source .venv/bin/activate
 ```
 
-Install the dependencies and start the local server.
+Install the dependencies from [requirements.txt](requirements.txt).
 
 ```bash
 python -m pip install -r requirements.txt
+```
+
+### Start the application
+
+```bash
 python -m uvicorn main:app
 ```
 
@@ -64,7 +97,7 @@ Open the [dashboard](http://127.0.0.1:8000/). On first launch, AcadPulse creates
 
 For the versions used during development, substitute [requirements-lock.txt](requirements-lock.txt) for `requirements.txt` in the install command. The main interface works offline after installation. The interactive API documentation may need internet access to load its assets.
 
-## 📊 Try the Sample Dataset
+## Verification
 
 1. Start with an empty student list and the default thresholds. Open [Data Import](http://127.0.0.1:8000/import), select [sample_students.csv](data/sample_students.csv) and click **Import Students**.
 2. Check the dashboard against the results below.
@@ -79,7 +112,7 @@ The class averages are **74.4% attendance**, **63.5% exam marks** and **79.2% as
 
 For your own synthetic records, use the [blank CSV template](data/student_template.csv). Each UTF-8 file can contain up to 1,000 data rows and must fit within 2 MiB. See the [import rules](docs/API_CONTRACT.md#csv-import) for field names and validation errors.
 
-## 🧪 Testing and Documentation
+### Backend tests
 
 Run the backend tests from the repository root with the virtual environment active.
 
@@ -87,28 +120,19 @@ Run the backend tests from the repository root with the virtual environment acti
 python -m pytest -v
 ```
 
+## Resources
+
+* [Watch the demo](https://drive.google.com/file/d/1Q3oBIfNN1soJoybdMbObPXBiTCbuC8bV/view?usp=drive_link)
 * [Classification rules](docs/CLASSIFICATION_RULES.md) — Default thresholds, worked examples and limitations
 * [API contract](docs/API_CONTRACT.md) — Endpoints, request bodies, responses and errors
 * [Interactive API](http://127.0.0.1:8000/docs) and [health check](http://127.0.0.1:8000/api/health) — Available while the server is running
 * [Development and AI disclosure](AI_DISCLOSURE.md) — How the team used and reviewed AI assistance
 
-## 👥 Contributors
+## Contributors
 
-Team StackStorm built AcadPulse at INNOVI 2026.
+| Contributor | GitHub |
+|---|---|
+| Anand Mohan Shenoy | [@anandshenoy29](https://github.com/anandshenoy29) |
+| Prince Abraham Nadar | [@princenadar02](https://github.com/princenadar02) |
 
-| Contributor | GitHub | Role |
-|---|---|---|
-| Anand Mohan Shenoy | [@anandshenoy29](https://github.com/anandshenoy29) | Backend and Analytics Lead |
-| Prince Abraham Nadar | [@princenadar02](https://github.com/princenadar02) | Frontend and UI/UX Lead |
-
-[See each contributor’s work](docs/CONTRIBUTIONS.md)
-
-## 🎥 Project Demonstration
-
-Click to watch the demo!
-
-<div align="center">
-  <a href="https://drive.google.com/file/d/1Q3oBIfNN1soJoybdMbObPXBiTCbuC8bV/view?usp=drive_link">
-    <img src="assets/demo.png" alt="Click to Watch" width="100%">
-  </a>
-</div>
+Team StackStorm built AcadPulse at INNOVI 2026. Anand led backend development and analytics. Prince led frontend development and UI/UX. [See each contributor’s work](docs/CONTRIBUTIONS.md).
